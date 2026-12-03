@@ -1,0 +1,60 @@
+---
+import Logo from './Logo.astro';
+import { r, type Lang } from '../i18n/routes';
+import { ui } from '../i18n/ui';
+import { site } from '../config';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap cols">
+    <div class="about">
+      <Logo inverse />
+      <p>{t.footer.tagline}</p>
+      <p class="muted small">{t.footer.standards}</p>
+    </div>
+    <nav aria-label={t.footer.product}>
+      <h2>{t.footer.product}</h2>
+      <ul>
+        <li><a href={r('features', lang)}>{t.nav.features}</a></li>
+        <li><a href={r('useCases', lang)}>{t.nav.useCases}</a></li>
+        <li><a href={r('pricing', lang)}>{t.nav.pricing}</a></li>
+        <li><a href={r('signup', lang)}>{t.trial}</a></li>
+      </ul>
+    </nav>
+    <nav aria-label={t.footer.about}>
+      <h2>{t.footer.about}</h2>
+      <ul>
+        <li><a href={r('truth', lang)}>{t.nav.truth}</a></li>
+        <li><a href={r('sovereignty', lang)}>{t.footer.sovereignty}</a></li>
+        <li><a href={r('privacy', lang)}>{t.footer.privacy}</a></li>
+      </ul>
+    </nav>
+    <div>
+      <h2>{t.footer.contact}</h2>
+      <ul>
+        <li><a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a></li>
+        <li><a href={site.appUrl}>{t.login}</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap base small">
+    <span>© {year} Vocman. {t.footer.rights}</span>
+    <span>{lang === 'nl' ? 'Gehost in de Europese Unie' : 'Hosted in the European Union'}</span>
+  </div>
+</footer>
+<style>
+  .site-footer { background: var(--ink); color: #e9e8e4; padding-block: 4rem 2rem; }
+  .cols { display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr)); gap: 2.5rem; padding-bottom: 3rem; border-bottom: 1px solid #2c2f34; }
+  .about p { margin-top: 1rem; max-width: 22rem; }
+  .muted { color: #a3a29e; }
+  h2 { font-family: var(--sans); font-size: .95rem; font-weight: 600; color: #fff; margin-bottom: .9rem; letter-spacing: 0; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { margin-bottom: .45rem; }
+  a { color: #e9e8e4; text-decoration: none; }
+  a:hover { color: #fff; text-decoration: underline; text-decoration-color: var(--accent); }
+  .base { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding-top: 1.5rem; color: #a3a29e; }
+  @media (max-width: 860px) { .cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } .about { grid-column: 1 / -1; } }
+</style>

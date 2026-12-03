@@ -1,0 +1,172 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ConceptCard from '../components/ConceptCard.astro';
+import TruthDiagram from '../components/TruthDiagram.astro';
+import Workflow from '../components/Workflow.astro';
+import StoryCard from '../components/StoryCard.astro';
+import PlanCards from '../components/PlanCards.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { home } from '../i18n/home';
+import { r, type Lang } from '../i18n/routes';
+import { plans, site } from '../config';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = home[lang];
+const stories = (await getCollection('stories', (s) => s.data.lang === lang)).sort((a, b) => a.data.order - b.data.order);
+const featured = stories.filter((s) => ['municipality', 'logistics', 'ai'].includes(s.data.key));
+const slugOf = (id: string) => id.split('/').pop()!;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Vocman',
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Web',
+  url: `https://${site.domain}${r('home', lang)}`,
+  description: t.description,
+  inLanguage: lang,
+  offers: [
+    { '@type': 'Offer', name: 'Pro', price: plans.pro.yearly, priceCurrency: 'EUR' },
+    { '@type': 'Offer', name: 'Premium', price: plans.premium.yearly, priceCurrency: 'EUR' },
+  ],
+};
+---
+<Base lang={lang} title={t.title} description={t.description} routeKey="home" jsonLd={jsonLd}>
+  <section class="hero">
+    <div class="wrap grid">
+      <div class="copy">
+        <span class="kicker">{t.kicker}</span>
+        <h1>{t.h1}</h1>
+        <p class="lede">{t.lede}</p>
+        <div class="btn-row">
+          <a class="btn btn-accent" href={r('signup', lang)}>{t.ctaPrimary}</a>
+          <a class="btn btn-ghost" href={r('features', lang)}>{t.ctaSecondary}</a>
+        </div>
+        <ul class="reassure">{t.reassure.map((x) => <li>{x}</li>)}</ul>
+      </div>
+      <div class="pic"><ConceptCard lang={lang} /></div>
+    </div>
+    <div class="wrap standards">
+      <span class="muted">{t.standardsLabel}</span>
+      <ul>{t.standards.map((s) => <li>{s}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="band rule-top" id="waarom">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">{t.truth.kicker}</span>
+        <div>
+          <h2>{t.truth.h2}</h2>
+          <p>{t.truth.intro}</p>
+        </div>
+      </div>
+      <TruthDiagram lang={lang} />
+      <p class="after-link"><a class="arrow-link" href={r('truth', lang)}>{t.truth.link}</a></p>
+    </div>
+  </section>
+
+  <section class="band tint">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">{t.flow.kicker}</span>
+        <div>
+          <h2>{t.flow.h2}</h2>
+          <p>{t.flow.intro}</p>
+        </div>
+      </div>
+      <Workflow steps={t.flow.steps} />
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">{t.features.kicker}</span>
+        <div>
+          <h2>{t.features.h2}</h2>
+          <p>{t.features.intro}</p>
+        </div>
+      </div>
+      <dl class="glossary">
+        {t.features.items.map((f) => (
+          <div class="entry">
+            <dt>{f.term}<span class="pos">{f.pos}</span></dt>
+            <dd><p>{f.body}</p></dd>
+          </div>
+        ))}
+      </dl>
+      <p class="after-link"><a class="arrow-link" href={r('features', lang)}>{t.features.more}</a></p>
+    </div>
+  </section>
+
+  <section class="band rule-top">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">{t.stories.kicker}</span>
+        <div>
+          <h2>{t.stories.h2}</h2>
+          <p>{t.stories.intro}</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        {featured.map((s) => <StoryCard lang={lang} slug={slugOf(s.id)} data={s.data} />)}
+      </div>
+      <p class="after-link"><a class="arrow-link" href={r('useCases', lang)}>{t.stories.more}</a></p>
+    </div>
+  </section>
+
+  <section class="band ink">
+    <div class="wrap sov">
+      <div>
+        <span class="kicker light">{t.sovereign.kicker}</span>
+        <h2>{t.sovereign.h2}</h2>
+        <p class="lede light">{t.sovereign.body}</p>
+        <p><a class="arrow-link light" href={r('sovereignty', lang)}>{t.sovereign.link}</a></p>
+      </div>
+      <dl class="points">
+        {t.sovereign.points.map((p) => (<div><dt>{p.t}</dt><dd>{p.b}</dd></div>))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">{t.pricing.kicker}</span>
+        <div>
+          <h2>{t.pricing.h2}</h2>
+          <p>{t.pricing.intro}</p>
+        </div>
+      </div>
+      <PlanCards lang={lang} brief />
+      <p class="after-link"><a class="arrow-link" href={r('pricing', lang)}>{t.pricing.link}</a></p>
+    </div>
+  </section>
+
+  <CtaBand lang={lang} />
+</Base>
+
+<style>
+  .hero { padding-block: clamp(2.5rem, 6vw, 5.5rem) 0; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+  h1 { max-width: 11ch; }
+  .lede { margin-bottom: 2rem; }
+  .reassure { list-style: none; padding: 0; margin: 1.5rem 0 0; display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; font-size: .92rem; color: var(--muted); }
+  .reassure li::before { content: '✓'; color: var(--ok); margin-right: .4rem; font-weight: 700; }
+  .standards { display: flex; flex-wrap: wrap; align-items: baseline; gap: .75rem 2rem; padding-block: 2.5rem; margin-top: clamp(2rem, 5vw, 4rem); border-top: 1px solid var(--rule); font-size: .95rem; }
+  .standards ul { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem 2rem; margin: 0; padding: 0; }
+  .standards li { font-family: var(--serif); font-size: 1.15rem; font-weight: 560; }
+  .after-link { margin-top: 2.5rem; }
+  .sov { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); align-items: end; }
+  .light { color: #f0a58f; }
+  .lede.light { color: #d9d8d3; }
+  a.light { color: #fff; border-color: #6a6d72; }
+  .sov h2 { color: #fff; }
+  .points { margin: 0; display: grid; gap: 0; border-top: 1px solid #3a3d42; }
+  .points div { padding: 1.1rem 0; border-bottom: 1px solid #3a3d42; }
+  .points dt { font-family: var(--serif); font-size: 1.25rem; font-weight: 600; color: #fff; }
+  .points dd { margin: .25rem 0 0; color: #c9c8c3; }
+  @media (max-width: 960px) { .grid, .sov { grid-template-columns: minmax(0, 1fr); } h1 { max-width: 14ch; } }
+</style>

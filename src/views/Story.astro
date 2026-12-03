@@ -1,0 +1,86 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import StoryCard from '../components/StoryCard.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { usecases } from '../i18n/usecases';
+import { r, storyBase, type Lang } from '../i18n/routes';
+interface Props { lang: Lang; entry: CollectionEntry<'stories'> }
+const { lang, entry } = Astro.props;
+const t = usecases[lang].detail;
+const d = entry.data;
+const { Content } = await render(entry);
+const slugOf = (id: string) => id.split('/').pop()!;
+const all = await getCollection('stories');
+const twin = all.find((s) => s.data.key === d.key && s.data.lang !== lang)!;
+const other: Lang = lang === 'nl' ? 'en' : 'nl';
+const alternates = { [lang]: `${storyBase[lang]}${slugOf(entry.id)}/`, [other]: `${storyBase[other]}${slugOf(twin.id)}/` } as Record<Lang, string>;
+const mine = all.filter((s) => s.data.lang === lang).sort((a, b) => a.data.order - b.data.order);
+const idx = mine.findIndex((s) => s.id === entry.id);
+const next = [mine[(idx + 1) % mine.length], mine[(idx + 2) % mine.length], mine[(idx + 3) % mine.length]];
+const jsonLd = { '@context': 'https://schema.org', '@type': 'Article', headline: d.title, description: d.summary, inLanguage: lang, about: d.application };
+---
+<Base lang={lang} title={d.title} description={d.summary} alternates={alternates} jsonLd={jsonLd}>
+  <article>
+    <header class="band">
+      <div class="wrap">
+        <p class="crumb"><a href={r('useCases', lang)}>← {t.back}</a></p>
+        <span class="kicker">{d.sector}</span>
+        <h1>{d.title}</h1>
+        <p class="lede">{d.summary}</p>
+      </div>
+    </header>
+    <div class="band rule-top body">
+      <div class="wrap layout">
+        <div class="prose"><Content /></div>
+        <aside>
+          <p class="ex">{t.note}</p>
+          <dl class="facts">
+            <div><dt>{t.application}</dt><dd>{d.application}</dd></div>
+            <div><dt>{t.sector}</dt><dd>{d.sector}</dd></div>
+          </dl>
+          <h2>{t.concepts}</h2>
+          <ul class="lemmas">
+            {d.concepts.map((c) => (
+              <li>
+                <span class="lemma">{c.label}</span>
+                {c.alt.length > 0 && <span class="alt"><em>{t.alt}</em> {c.alt.join(', ')}</span>}
+                {c.note && <span class="alt">{c.note}</span>}
+              </li>
+            ))}
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </article>
+  <section class="band tint">
+    <div class="wrap">
+      <h2 class="more">{t.more}</h2>
+      <div class="grid-3">{next.map((s) => <StoryCard lang={lang} slug={slugOf(s.id)} data={s.data} compact />)}</div>
+    </div>
+  </section>
+  <CtaBand lang={lang} />
+</Base>
+<style>
+  .crumb { margin-bottom: 2rem; font-size: .95rem; }
+  .crumb a { text-decoration: none; color: var(--muted); }
+  .crumb a:hover { color: var(--ink); }
+  h1 { max-width: 22ch; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 20rem); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+  .prose :global(h2:first-child) { margin-top: 0; }
+  .prose :global(em) { font-family: var(--serif); font-size: 1.05em; }
+  aside { position: sticky; top: 6rem; border-top: 2px solid var(--ink); padding-top: 1.25rem; }
+  .ex { font-size: .88rem; color: var(--muted); border: 1px dashed var(--rule-2); border-radius: 6px; padding: .6rem .8rem; }
+  .facts { margin: 1.25rem 0 2rem; }
+  .facts div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1rem; padding: .5rem 0; border-bottom: 1px solid var(--rule); font-size: .95rem; }
+  .facts dt { color: var(--muted); }
+  .facts dd { margin: 0; }
+  aside h2 { font-family: var(--sans); font-size: .95rem; font-weight: 600; margin-bottom: .75rem; }
+  .lemmas { list-style: none; margin: 0; padding: 0; }
+  .lemmas li { padding: .65rem 0; border-bottom: 1px solid var(--rule); }
+  .lemma { display: block; font-family: var(--serif); font-size: 1.2rem; font-weight: 600; }
+  .alt { display: block; font-size: .88rem; color: var(--muted); }
+  .alt em { font-family: var(--serif); }
+  .more { font-size: clamp(1.6rem, 2.6vw, 2.2rem); margin-bottom: 2rem; }
+  @media (max-width: 900px) { .layout { grid-template-columns: minmax(0, 1fr); } aside { position: static; } }
+</style>

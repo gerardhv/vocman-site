@@ -1,0 +1,57 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { routes, withBase, htmlLang, type Lang, type RouteKey } from '../i18n/routes';
+import { ui } from '../i18n/ui';
+import { site } from '../config';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  routeKey?: RouteKey;
+  alternates?: Record<Lang, string>;
+  jsonLd?: Record<string, unknown>;
+  noindex?: boolean;
+}
+const { lang, title, description, routeKey, jsonLd, noindex = false } = Astro.props;
+const alternates: Record<Lang, string> = Astro.props.alternates ?? (routeKey ? { ...routes[routeKey] } : { ...routes.home });
+const other: Lang = lang === 'nl' ? 'en' : 'nl';
+const base = Astro.site ?? new URL(`https://${site.domain}`);
+const canonical = new URL(alternates[lang], base).href;
+const fullTitle = title.includes('Vocman') ? title : `${title} | Vocman`;
+const t = ui[lang];
+---
+<!doctype html>
+<html lang={htmlLang[lang]}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang={htmlLang.nl} href={new URL(alternates.nl, base).href} />
+    <link rel="alternate" hreflang={htmlLang.en} href={new URL(alternates.en, base).href} />
+    <link rel="alternate" hreflang="x-default" href={new URL(alternates.nl, base).href} />
+    <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Vocman" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={htmlLang[lang].replace('-', '_')} />
+    <meta name="twitter:card" content="summary" />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+  <body>
+    <a class="skip" href="#main">{t.skip}</a>
+    <Header lang={lang} current={routeKey} altHref={alternates[other]} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+  </body>
+</html>

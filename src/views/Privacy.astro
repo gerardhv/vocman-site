@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import type { Lang } from '../i18n/routes';
+import { site } from '../config';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const nl = lang === 'nl';
+---
+<Base lang={lang} title={nl ? 'Privacy' : 'Privacy'} description={nl ? 'Hoe Vocman omgaat met persoonsgegevens op deze website en in de dienst.' : 'How Vocman handles personal data on this website and in the service.'} routeKey="privacy">
+  <section class="band">
+    <div class="wrap prose">
+      <span class="kicker">{nl ? 'Privacy' : 'Privacy'}</span>
+      <h1>{nl ? 'Privacy, kort en duidelijk.' : 'Privacy, short and clear.'}</h1>
+      {nl ? (
+        <>
+          <p class="lede">Deze pagina is een eerste versie. De volledige privacyverklaring en de verwerkersovereenkomst volgen bij de lancering.</p>
+          <h2>Op deze website</h2>
+          <p>We plaatsen geen trackingcookies en gebruiken geen advertentie- of analysediensten van derden. Lettertypen en afbeeldingen worden vanaf onze eigen server geladen. Onze hostingpartij houdt technische logboeken bij (zoals IP-adressen) om de dienst veilig te houden; die bewaren we kort en gebruiken we nergens anders voor.</p>
+          <h2>Als je een werkruimte aanmaakt</h2>
+          <p>We verwerken je naam, e-mailadres en organisatie om je account te maken en je te laten inloggen. Wat je in Vocman vastlegt, is van jou. Wij verwerken het alleen om de dienst te leveren, binnen de EU, op basis van een verwerkersovereenkomst.</p>
+          <h2>Vragen</h2>
+          <p>Mail naar <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.</p>
+        </>
+      ) : (
+        <>
+          <p class="lede">This page is a first version. The full privacy statement and the data processing agreement will follow at launch.</p>
+          <h2>On this website</h2>
+          <p>We set no tracking cookies and use no third-party advertising or analytics services. Fonts and images are served from our own server. Our hosting provider keeps technical logs (such as IP addresses) to keep the service secure; we keep them briefly and use them for nothing else.</p>
+          <h2>When you create a workspace</h2>
+          <p>We process your name, email address and organisation to create your account and let you sign in. What you record in Vocman is yours. We process it only to deliver the service, inside the EU, under a data processing agreement.</p>
+          <h2>Questions</h2>
+          <p>Email <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.</p>
+        </>
+      )}
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,118 @@
+---
+import Base from '../layouts/Base.astro';
+import TruthDiagram from '../components/TruthDiagram.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { truth } from '../i18n/truth';
+import type { Lang } from '../i18n/routes';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = truth[lang];
+const mark = (v: string) => (['ja', 'yes'].includes(v) ? 'yes' : ['nee', 'no'].includes(v) ? 'no' : 'part');
+---
+<Base lang={lang} title={t.title} description={t.description} routeKey="truth">
+  <section class="band">
+    <div class="wrap">
+      <span class="kicker">{t.kicker}</span>
+      <h1>{t.h1}</h1>
+      <p class="lede">{t.lede}</p>
+    </div>
+  </section>
+
+  <section class="band rule-top">
+    <div class="wrap cols">
+      <div class="prose">
+        <h2>{t.s1.h}</h2>
+        {t.s1.p.map((p) => <p>{p}</p>)}
+      </div>
+    </div>
+    <div class="wrap diagram"><TruthDiagram lang={lang} /></div>
+  </section>
+
+  <section class="band tint">
+    <div class="wrap cols">
+      <div class="prose">
+        <h2>{t.s2.h}</h2>
+        <p>{t.s2.p}</p>
+      </div>
+      <ol class="five">
+        {t.s2.items.map(([k, v]) => (<li><span class="k">{k}</span><span class="v">{v}</span></li>))}
+      </ol>
+      <blockquote class="note">{t.s2.note}</blockquote>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>{t.s3.h}</h2>
+      <dl class="glossary benefits">
+        {t.s3.items.map(([k, v]) => (<div class="entry"><dt>{k}</dt><dd><p>{v}</p></dd></div>))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="band tint">
+    <div class="wrap">
+      <div class="prose">
+        <h2>{t.s4.h}</h2>
+        <p>{t.s4.p}</p>
+      </div>
+      <div class="tablewrap">
+        <table class="cmp">
+          <thead><tr>{t.s4.head.map((h, i) => (i === 0 ? <td></td> : <th scope="col" class:list={{ us: i === 3 }}>{h}</th>))}</tr></thead>
+          <tbody>
+            {t.s4.rows.map((row) => (
+              <tr>
+                <th scope="row">{row[0]}</th>
+                {row.slice(1).map((v, i) => <td class:list={[mark(v), { us: i === 2 }]}><span class="sym" aria-hidden="true"></span>{v}</td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>{t.s5.h}</h2>
+      <ol class="start">
+        {t.s5.steps.map(([k, v]) => (<li><h3>{k}</h3><p>{v}</p></li>))}
+      </ol>
+    </div>
+  </section>
+
+  <CtaBand lang={lang} />
+</Base>
+<style>
+  h1 { max-width: 15ch; }
+  .diagram { margin-top: 3rem; }
+  .cols { display: grid; gap: 2.5rem; }
+  .five { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.25rem; }
+  .five li { border-top: 2px solid var(--ink); padding-top: 1rem; }
+  .five .k { display: block; font-family: var(--serif); font-size: 1.45rem; font-weight: 600; line-height: 1.15; margin-bottom: .4rem; }
+  .five .v { color: var(--ink-2); font-size: .98rem; }
+  .note { margin: 0; max-width: 46rem; padding-left: 1.25rem; border-left: 2px solid var(--accent); font-family: var(--serif); font-style: italic; font-size: 1.25rem; color: var(--ink-2); }
+  .benefits { margin-top: 2rem; }
+  .benefits dt { font-size: 1.4rem; }
+  .tablewrap { overflow-x: auto; margin-top: 2rem; }
+  .cmp { width: 100%; border-collapse: collapse; min-width: 34rem; background: #fff; }
+  .cmp th, .cmp td { text-align: left; padding: .85rem 1rem; border-bottom: 1px solid var(--rule); vertical-align: middle; }
+  .cmp thead th { font-family: var(--serif); font-size: 1.15rem; font-weight: 600; border-bottom: 2px solid var(--ink); }
+  .cmp tbody th { font-weight: 500; }
+  .cmp td { white-space: nowrap; color: var(--muted); font-size: .95rem; }
+  .cmp .us { background: #fbfaf8; }
+  .cmp thead .us { background: var(--ink); color: #fff; }
+  .cmp td.yes { color: var(--ink); font-weight: 600; }
+  .sym { display: inline-block; width: .75rem; height: .75rem; border-radius: 50%; margin-right: .5rem; vertical-align: -1px; border: 1.5px solid var(--rule-2); }
+  .yes .sym { background: var(--ink); border-color: var(--ink); }
+  .us.yes .sym { background: var(--accent); border-color: var(--accent); }
+  .part .sym { background: linear-gradient(90deg, var(--muted) 50%, transparent 50%); border-color: var(--muted); }
+  .start { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; counter-reset: s; }
+  .start li { counter-increment: s; border-top: 1px solid var(--ink); padding-top: 1rem; }
+  .start li::before { content: counter(s); font-family: var(--serif); font-style: italic; color: var(--accent-ink); font-size: 1.3rem; }
+  .start h3 { margin-top: .35rem; }
+  .start p { color: var(--ink-2); }
+  @media (max-width: 600px) { .cmp { min-width: 0; font-size: .85rem; } .cmp th, .cmp td { padding: .6rem .3rem; white-space: normal; } .cmp thead th { font-size: .9rem; } .sym { display: none; } }
+  @media (max-width: 960px) { .five { grid-template-columns: repeat(2, minmax(0, 1fr)); } .start { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 520px) { .five { grid-template-columns: minmax(0, 1fr); } }
+</style>

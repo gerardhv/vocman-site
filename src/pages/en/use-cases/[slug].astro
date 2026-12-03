@@ -1,0 +1,10 @@
+---
+import { getCollection } from 'astro:content';
+import Story from '../../../views/Story.astro';
+export async function getStaticPaths() {
+  const stories = await getCollection('stories', (s) => s.data.lang === 'en');
+  return stories.map((entry) => ({ params: { slug: entry.id.split('/').pop() }, props: { entry } }));
+}
+const { entry } = Astro.props;
+---
+<Story lang="en" entry={entry} />

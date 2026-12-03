@@ -1,0 +1,73 @@
+---
+import Logo from './Logo.astro';
+import { r, type Lang, type RouteKey } from '../i18n/routes';
+import { ui } from '../i18n/ui';
+import { site } from '../config';
+interface Props { lang: Lang; current?: RouteKey; altHref: string }
+const { lang, current, altHref } = Astro.props;
+const t = ui[lang];
+const items: { key: RouteKey; label: string }[] = [
+  { key: 'features', label: t.nav.features },
+  { key: 'useCases', label: t.nav.useCases },
+  { key: 'truth', label: t.nav.truth },
+  { key: 'pricing', label: t.nav.pricing },
+];
+const otherLang = lang === 'nl' ? 'en' : 'nl';
+---
+<header class="site-header">
+  <div class="wrap bar">
+    <a href={r('home', lang)} class="brand" aria-label="Vocman, home"><Logo /></a>
+    <nav class="primary" aria-label={lang === 'nl' ? 'Hoofdmenu' : 'Main'}>
+      <ul>
+        {items.map((i) => (
+          <li><a href={r(i.key, lang)} aria-current={current === i.key ? 'page' : undefined}>{i.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+    <div class="actions">
+      <a class="lang" href={altHref} hreflang={otherLang} lang={otherLang} title={t.switchLabel}><span class="sr-only">{t.switchLabel}: </span>{otherLang.toUpperCase()}</a>
+      <a class="login" href={site.appUrl}>{t.login}</a>
+      <a class="btn btn-primary trial" href={r('signup', lang)}>{t.trial}</a>
+      <details class="mobile">
+        <summary>{t.menu}</summary>
+        <div class="sheet">
+          <ul>
+            {items.map((i) => <li><a href={r(i.key, lang)} aria-current={current === i.key ? 'page' : undefined}>{i.label}</a></li>)}
+            <li><a href={r('sovereignty', lang)}>{t.footer.sovereignty}</a></li>
+            <li><a href={site.appUrl}>{t.login}</a></li>
+            <li><a href={altHref} hreflang={otherLang} lang={otherLang}>{t.switchTo}</a></li>
+          </ul>
+          <a class="btn btn-primary" href={r('signup', lang)}>{t.trial}</a>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+<style>
+  .site-header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.94); backdrop-filter: saturate(1.4) blur(8px); border-bottom: 1px solid var(--rule); }
+  .bar { display: flex; align-items: center; gap: 2rem; min-height: 4.25rem; }
+  .brand { text-decoration: none; flex: none; }
+  .primary { flex: 1; }
+  .primary ul { display: flex; gap: 1.75rem; list-style: none; margin: 0; padding: 0; }
+  .primary a, .login, .lang { text-decoration: none; font-weight: 500; color: var(--ink-2); font-size: .98rem; white-space: nowrap; }
+  .primary a:hover, .login:hover, .lang:hover { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); }
+  .primary a[aria-current=page] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .45em; }
+  .actions { display: flex; align-items: center; gap: 1.25rem; margin-left: auto; }
+  .lang { font-size: .85rem; font-weight: 600; letter-spacing: .02em; border: 1px solid var(--rule-2); border-radius: 4px; padding: .2rem .45rem; }
+  .trial { min-height: 2.5rem; padding: .5rem 1rem; font-size: .95rem; }
+  .mobile { display: none; position: relative; }
+  .mobile summary { list-style: none; cursor: pointer; font-weight: 600; border: 1px solid var(--rule-2); border-radius: var(--radius); padding: .55rem .9rem; min-height: 2.75rem; display: flex; align-items: center; }
+  .mobile summary::-webkit-details-marker { display: none; }
+  .mobile[open] summary { border-color: var(--ink); }
+  .sheet { position: absolute; right: 0; top: calc(100% + .6rem); width: min(19rem, calc(100vw - 2rem)); background: #fff; border: 1px solid var(--rule-2); border-radius: 8px; padding: .75rem; box-shadow: 0 12px 40px rgba(0,0,0,.12); }
+  .sheet ul { list-style: none; margin: 0 0 .75rem; padding: 0; }
+  .sheet li a { display: flex; align-items: center; min-height: 2.75rem; padding: 0 .5rem; text-decoration: none; border-radius: 4px; font-weight: 500; }
+  .sheet li a:hover { background: var(--tint); }
+  .sheet .btn { width: 100%; }
+  @media (max-width: 1080px) { .primary ul { gap: 1.1rem; } .bar { gap: 1.25rem; } }
+  @media (max-width: 960px) {
+    .primary, .login, .lang { display: none; }
+    .mobile { display: block; }
+  }
+  @media (max-width: 480px) { .trial { display: none; } }
+</style>

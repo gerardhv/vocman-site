@@ -1,0 +1,83 @@
+---
+import { r, type Lang } from '../i18n/routes';
+import { pricing } from '../i18n/pricing';
+import { fmtMoney, fmtNum } from '../i18n/ui';
+import { plans, extraEditor, type PlanId } from '../config';
+interface Props { lang: Lang; toggle?: boolean; brief?: boolean }
+const { lang, toggle = false, brief = false } = Astro.props;
+const t = pricing[lang];
+const fill = (s: string, id: PlanId) =>
+  s.replace('{editors}', String(plans[id].editors))
+    .replace('{vocabularies}', String(plans[id].vocabularies ?? '∞'))
+    .replace('{concepts}', fmtNum(plans[id].concepts, lang));
+const ids: PlanId[] = ['pro', 'premium'];
+const signup = r('signup', lang);
+---
+<div class="plans">
+  {toggle && (
+    <fieldset class="billing">
+      <legend class="sr-only">{t.billing.label}</legend>
+      <input type="radio" name="billing" id="bill-yearly" value="yearly" checked />
+      <label for="bill-yearly">{t.billing.yearly} <span class="save">{t.billing.save}</span></label>
+      <input type="radio" name="billing" id="bill-monthly" value="monthly" />
+      <label for="bill-monthly">{t.billing.monthly}</label>
+    </fieldset>
+  )}
+  <div class="cards">
+    <article class="card trial">
+      <h3>{t.trial.title}</h3>
+      <p>{t.trial.body}</p>
+      <a class="btn btn-ghost" href={signup}>{t.trial.cta}</a>
+    </article>
+    {ids.map((id) => {
+      const p = t.plans[id];
+      const list = brief ? p.highlights.slice(0, 3) : p.highlights;
+      return (
+        <article class:list={['card', id]}>
+          {'badge' in p && <span class="badge">{p.badge}</span>}
+          <h3>{p.name}</h3>
+          <p class="for">{p.for}</p>
+          <p class="price">
+            <span class="amt yearly">{fmtMoney(plans[id].yearly, lang)}</span>
+            <span class="amt monthly">{fmtMoney(plans[id].monthly, lang)}</span>
+            <span class="per">{t.perMonth}<br /><span class="yearly">{t.billedYearly}</span><span class="monthly">{t.billedMonthly}</span>, {t.exVat}</span>
+          </p>
+          <a class:list={['btn', id === 'premium' ? 'btn-accent' : 'btn-primary']} href={`${signup}?plan=${id}`}>{p.cta}</a>
+          <ul class="list-check">
+            {list.map((h) => <li class:list={{ plus: h.endsWith(':') }}>{fill(h, id)}</li>)}
+          </ul>
+        </article>
+      );
+    })}
+  </div>
+  {!brief && <p class="extra small muted">{t.extra.replace('{pro}', fmtMoney(extraEditor.pro, lang)).replace('{premium}', fmtMoney(extraEditor.premium, lang))}</p>}
+</div>
+<style>
+  .billing { border: 0; padding: 0; margin: 0 0 2rem; display: inline-flex; background: var(--tint); border-radius: 999px; padding: .3rem; gap: .2rem; }
+  .billing input { position: absolute; opacity: 0; pointer-events: none; }
+  .billing label { margin: 0; display: inline-flex; align-items: center; gap: .5rem; min-height: 2.6rem; padding: 0 1.1rem; border-radius: 999px; cursor: pointer; font-weight: 600; font-size: .95rem; }
+  .billing input:checked + label { background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+  .billing input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .save { font-weight: 500; font-size: .8rem; color: var(--accent-ink); }
+  .cards { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr) minmax(0, 1fr); gap: 1.25rem; align-items: stretch; }
+  .card { position: relative; border: 1px solid var(--rule-2); border-radius: 10px; padding: 1.75rem; background: #fff; display: flex; flex-direction: column; gap: 1rem; }
+  .card h3 { font-size: 1.9rem; margin: 0; }
+  .card.premium { border: 2px solid var(--ink); }
+  .card.trial { background: var(--tint); border-color: transparent; justify-content: flex-start; }
+  .card.trial h3 { font-size: 1.6rem; }
+  .card.trial .btn { margin-top: auto; align-self: flex-start; }
+  .badge { position: absolute; top: -0.8rem; left: 1.5rem; background: var(--ink); color: #fff; font-size: .78rem; font-weight: 600; padding: .2rem .6rem; border-radius: 999px; }
+  .for { color: var(--ink-2); margin: 0; min-height: 3.2em; }
+  .price { display: flex; align-items: flex-end; gap: .75rem; margin: .25rem 0 0; }
+  .amt { font-family: var(--serif); font-size: 3rem; font-weight: 560; line-height: .9; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .per { font-size: .85rem; color: var(--muted); line-height: 1.3; }
+  .monthly { display: none; }
+  .plans:has(#bill-monthly:checked) .monthly { display: inline; }
+  .plans:has(#bill-monthly:checked) .yearly { display: none; }
+  .list-check { font-size: .95rem; margin-top: .5rem; }
+  .list-check li.plus { padding-left: 0; font-weight: 600; margin-top: .5rem; }
+  .list-check li.plus::before { display: none; }
+  .extra { margin-top: 1.25rem; }
+  @media (max-width: 1000px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .card.trial { grid-column: 1 / -1; } .card.trial .btn { margin-top: 0; } }
+  @media (max-width: 640px) { .cards { grid-template-columns: minmax(0, 1fr); } .for { min-height: 0; } }
+</style>

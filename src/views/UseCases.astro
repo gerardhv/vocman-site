@@ -1,0 +1,55 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import StoryCard from '../components/StoryCard.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { usecases } from '../i18n/usecases';
+import type { Lang } from '../i18n/routes';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = usecases[lang];
+const stories = (await getCollection('stories', (s) => s.data.lang === lang)).sort((a, b) => a.data.order - b.data.order);
+const slugOf = (id: string) => id.split('/').pop()!;
+---
+<Base lang={lang} title={t.title} description={t.description} routeKey="useCases">
+  <section class="band">
+    <div class="wrap">
+      <span class="kicker">{t.kicker}</span>
+      <h1>{t.h1}</h1>
+      <p class="lede">{t.lede}</p>
+    </div>
+  </section>
+  <section class="band tint">
+    <div class="wrap">
+      <h2 class="h">{t.kindsTitle}</h2>
+      <dl class="kinds">
+        {t.kinds.map(([k, v]) => (<div><dt>{k}</dt><dd>{v}</dd></div>))}
+      </dl>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h">{t.storiesTitle}</h2>
+        <p class="muted">{t.storiesNote}</p>
+      </div>
+      <div class="grid-3 stories">
+        {stories.map((s) => <StoryCard lang={lang} slug={slugOf(s.id)} data={s.data} />)}
+      </div>
+    </div>
+  </section>
+  <CtaBand lang={lang} />
+</Base>
+<style>
+  h1 { max-width: 17ch; }
+  .h { font-size: clamp(1.6rem, 2.6vw, 2.2rem); margin-bottom: 2rem; }
+  .kinds { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 2.5rem; }
+  .kinds div { border-top: 1px solid var(--ink); padding-top: 1rem; }
+  .kinds dt { font-family: var(--serif); font-size: 1.4rem; font-weight: 600; margin-bottom: .35rem; }
+  .kinds dd { margin: 0; color: var(--ink-2); }
+  .head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .5rem 2rem; }
+  .head p { max-width: 32rem; margin: 0 0 2rem; }
+  .stories { row-gap: 3.5rem; }
+  @media (max-width: 960px) { .kinds { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 600px) { .kinds { grid-template-columns: minmax(0, 1fr); } }
+</style>

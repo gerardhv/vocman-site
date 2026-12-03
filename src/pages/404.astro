@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import { r } from '../i18n/routes';
+---
+<Base lang="nl" title="Niet gevonden" description="Deze pagina bestaat niet." noindex>
+  <section class="band">
+    <div class="wrap">
+      <span class="kicker">404 · niet gevonden / not found</span>
+      <h1>Dit begrip staat niet in ons kader.</h1>
+      <p class="lede">De pagina die je zoekt bestaat niet (meer). This page does not exist.</p>
+      <div class="btn-row"><a class="btn btn-primary" href={r('home', 'nl')}>Naar de homepage</a><a class="btn btn-ghost" href={r('home', 'en')}>Go to the homepage</a></div>
+    </div>
+  </section>
+</Base>

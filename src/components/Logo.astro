@@ -1,0 +1,22 @@
+---
+// Beeldmerk: twee bronnen (open knopen) die samenkomen in één vastgesteld begrip (gevulde knoop).
+// Samen vormen ze de V van Vocman.
+interface Props { size?: number; wordmark?: boolean; inverse?: boolean }
+const { size = 30, wordmark = true, inverse = false } = Astro.props;
+const ink = inverse ? '#ffffff' : '#121417';
+const hole = inverse ? '#121417' : '#ffffff';
+---
+<span class:list={['logo', { inverse }]}>
+  <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+    <path d="M7 8.5 L16 23.5 L25 8.5" fill="none" stroke={ink} stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="7" cy="8.5" r="3.2" fill={hole} stroke={ink} stroke-width="2.2" />
+    <circle cx="25" cy="8.5" r="3.2" fill={hole} stroke={ink} stroke-width="2.2" />
+    <circle cx="16" cy="23.5" r="4.4" fill="#e0431b" />
+  </svg>
+  {wordmark && <span class="word">vocman</span>}
+</span>
+<style>
+  .logo { display: inline-flex; align-items: center; gap: .5rem; color: #121417; }
+  .logo.inverse { color: #fff; }
+  .word { font-family: var(--serif); font-weight: 640; font-size: 1.45rem; letter-spacing: -0.015em; line-height: 1; transform: translateY(-1px); }
+</style>

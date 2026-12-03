@@ -1,0 +1,20 @@
+---
+// Startpagina zonder taal: kies Engels als de browser geen Nederlands vraagt, anders Nederlands.
+import { r } from '../i18n/routes';
+const nl = r('home', 'nl');
+const en = r('home', 'en');
+---
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <title>Vocman</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={new URL(nl, Astro.site).href} />
+    <meta http-equiv="refresh" content={`0; url=${nl}`} />
+    <script is:inline define:vars={{ nl, en }}>
+      try { var l = (navigator.languages || [navigator.language || 'nl']).join(',').toLowerCase(); if (!/(^|,)nl/.test(l)) location.replace(en); else location.replace(nl); } catch (e) {}
+    </script>
+  </head>
+  <body><a href={nl}>Nederlands</a> · <a href={en}>English</a></body>
+</html>

@@ -1,0 +1,71 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { features } from '../i18n/features';
+import { r, type Lang } from '../i18n/routes';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = features[lang];
+const slug = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+const allTerms = new Set(t.groups.flatMap((g) => g.entries.map((e) => e.term)));
+const seeHref = (term: string) => (allTerms.has(term) ? `#${slug(term)}` : r('sovereignty', lang));
+---
+<Base lang={lang} title={t.title} description={t.description} routeKey="features">
+  <section class="band intro">
+    <div class="wrap">
+      <span class="kicker">{t.kicker}</span>
+      <h1>{t.h1}</h1>
+      <p class="lede">{t.lede}</p>
+      <dl class="scale" aria-label={t.scaleTitle}>
+        {t.scale.map((s) => (<div><dt>{s.n}</dt><dd>{s.l}</dd></div>))}
+      </dl>
+    </div>
+  </section>
+  <nav class="index rule-top" aria-label={t.index}>
+    <div class="wrap scroll">
+      <span class="muted">{t.index}</span>
+      {t.groups.map((g) => <a href={`#${g.id}`}>{g.name}</a>)}
+    </div>
+  </nav>
+  {t.groups.map((g, i) => (
+    <section class:list={['band', { tint: i % 2 === 1 }]} id={g.id}>
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">{g.name}</span>
+          <p>{g.intro}</p>
+        </div>
+        <dl class="glossary">
+          {g.entries.map((e) => (
+            <div class="entry" id={slug(e.term)}>
+              <dt>{e.term}<span class="pos">{e.pos}</span></dt>
+              <dd>
+                <p>{e.body}</p>
+                {e.see && <p class="see">{t.seeLabel}: <a href={seeHref(e.see)}>{e.see}</a></p>}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  ))}
+  <CtaBand lang={lang} />
+</Base>
+<style>
+  .intro { padding-bottom: 3rem; }
+  .intro h1 { max-width: 16ch; }
+  .scale { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; margin: 3.5rem 0 0; }
+  .scale div { border-top: 2px solid var(--ink); padding-top: .9rem; }
+  .scale dt { font-family: var(--serif); font-size: clamp(2rem, 4vw, 3rem); font-weight: 560; line-height: 1; white-space: nowrap; }
+  .scale dd { margin: .5rem 0 0; color: var(--muted); font-size: .95rem; }
+  .index { position: sticky; top: 4.25rem; z-index: 10; background: rgba(255,255,255,.96); border-bottom: 1px solid var(--rule); }
+  .scroll { display: flex; gap: 1.75rem; align-items: center; overflow-x: auto; white-space: nowrap; min-height: 3.25rem; scrollbar-width: none; }
+  .scroll a { flex: none; text-decoration: none; font-weight: 500; }
+  .scroll a:hover { text-decoration: underline; text-decoration-color: var(--accent); }
+  .scroll .muted { flex: none; font-size: .9rem; }
+  .entry { scroll-margin-top: 9rem; }
+  .entry:target dt { color: var(--accent-ink); }
+  section[id] { scroll-margin-top: 7rem; }
+  .section-head p { font-size: 1.1rem; }
+  @media (max-width: 860px) { .scale { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 900px) { .index { position: static; } }
+</style>

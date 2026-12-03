@@ -1,0 +1,68 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { sovereignty } from '../i18n/sovereignty';
+import type { Lang } from '../i18n/routes';
+import { site } from '../config';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = sovereignty[lang];
+---
+<Base lang={lang} title={t.title} description={t.description} routeKey="sovereignty">
+  <section class="band">
+    <div class="wrap hero">
+      <div>
+        <span class="kicker">{t.kicker}</span>
+        <h1>{t.h1}</h1>
+        <p class="lede">{t.lede}</p>
+      </div>
+      <svg class="eu" viewBox="0 0 200 200" role="img" aria-label={lang === 'nl' ? 'Twaalf sterren in een cirkel, met één vastgesteld begrip in het midden' : 'Twelve stars in a circle, with one approved concept in the centre'}>
+        {Array.from({ length: 12 }, (_, i) => {
+          const a = (i / 12) * Math.PI * 2 - Math.PI / 2;
+          return <circle cx={100 + Math.cos(a) * 72} cy={100 + Math.sin(a) * 72} r="7" fill="#fff" stroke="#121417" stroke-width="2.5" />;
+        })}
+        <circle cx="100" cy="100" r="22" fill="#e0431b" />
+      </svg>
+    </div>
+  </section>
+  <section class="band ink">
+    <div class="wrap">
+      <dl class="pillars">
+        {t.pillars.map(([k, v]) => (<div><dt>{k}</dt><dd>{v}</dd></div>))}
+      </dl>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">{t.detailsTitle}</span>
+        <div></div>
+      </div>
+      <dl class="glossary">
+        {t.details.map(([k, v]) => (<div class="entry"><dt>{k}</dt><dd><p>{v}</p></dd></div>))}
+      </dl>
+    </div>
+  </section>
+  <section class="band tint">
+    <div class="wrap ded">
+      <h2>{t.dedicatedTitle}</h2>
+      <div>
+        <p class="lede">{t.dedicatedBody}</p>
+        <p><a class="arrow-link" href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a></p>
+      </div>
+    </div>
+  </section>
+  <CtaBand lang={lang} />
+</Base>
+<style>
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 18rem); gap: 3rem; align-items: center; }
+  h1 { max-width: 16ch; }
+  .eu { width: 100%; max-width: 18rem; height: auto; }
+  .pillars { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; }
+  .pillars div { border-top: 1px solid #55585e; padding-top: 1.25rem; }
+  .pillars dt { font-family: var(--serif); font-size: clamp(1.5rem, 2.4vw, 2rem); font-weight: 600; color: #fff; margin-bottom: .5rem; }
+  .pillars dd { margin: 0; color: #cfcec9; }
+  .section-head { margin-bottom: 1.5rem; }
+  .ded { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 2rem 4rem; }
+  @media (max-width: 860px) { .hero, .pillars, .ded { grid-template-columns: minmax(0, 1fr); } .eu { max-width: 10rem; } }
+</style>

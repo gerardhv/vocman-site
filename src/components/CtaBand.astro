@@ -1,0 +1,28 @@
+---
+import { r, type Lang } from '../i18n/routes';
+import { ui } from '../i18n/ui';
+import { site } from '../config';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang].cta;
+---
+<section class="band cta rule-top">
+  <div class="wrap inner">
+    <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 8.5 L16 23.5 L25 8.5" fill="none" stroke="#121417" stroke-width="1.2" stroke-linecap="round"/><circle cx="7" cy="8.5" r="3.2" fill="#fff" stroke="#121417" stroke-width="1.1"/><circle cx="25" cy="8.5" r="3.2" fill="#fff" stroke="#121417" stroke-width="1.1"/><circle cx="16" cy="23.5" r="4.4" fill="#e0431b"/></svg>
+    <div>
+      <h2>{t.title}</h2>
+      <p class="lede">{t.body.replace('{days}', String(site.trialDays))}</p>
+      <div class="btn-row">
+        <a class="btn btn-accent" href={r('signup', lang)}>{t.primary}</a>
+        <a class="btn btn-ghost" href={r('pricing', lang)}>{t.secondary}</a>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .inner { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: 2rem; align-items: center; }
+  .mark { width: clamp(6rem, 12vw, 11rem); height: auto; }
+  h2 { font-size: clamp(2rem, 4vw, 3.25rem); }
+  .lede { margin-bottom: 1.75rem; }
+  @media (max-width: 860px) { .inner { grid-template-columns: minmax(0, 1fr); } .mark { width: 5rem; } }
+</style>

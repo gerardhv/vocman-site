@@ -1,0 +1,349 @@
+---
+// Aanmeldflow als MOCK: alles gebeurt in de browser, er wordt niets verstuurd of opgeslagen.
+// Later vervangen door de echte aanmelding en betaling (bijv. Stripe of Mollie).
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+import { r, type Lang } from '../i18n/routes';
+import { fmtMoney, fmtNum } from '../i18n/ui';
+import { plans, site } from '../config';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const T = {
+  nl: {
+    title: 'Start je proefperiode',
+    description: 'Maak in een paar minuten een Vocman-werkruimte aan en probeer 30 dagen gratis. Geen creditcard nodig.',
+    h1: 'Start je proefperiode',
+    sub: '{days} dagen gratis, alle functies, geen creditcard.',
+    steps: ['Jij', 'Werkruimte', 'Beginnen'],
+    stepOf: 'Stap {n} van 3',
+    s1: {
+      h: 'Wie ben je?',
+      name: 'Je naam', email: 'Werk-e-mailadres', emailHint: 'Hier sturen we de link om in te loggen. Geen wachtwoord nodig.',
+      org: 'Organisatie', terms: ['Ik ga akkoord met de voorwaarden en het ', 'privacybeleid', '.'],
+      errName: 'Vul je naam in.', errEmail: 'Vul een geldig e-mailadres in.', errOrg: 'Vul de naam van je organisatie in.', errTerms: 'Ga akkoord om verder te gaan.',
+    },
+    s2: {
+      h: 'Je werkruimte',
+      ws: 'Naam van de werkruimte', slug: 'Webadres', slugHint: 'Alleen kleine letters, cijfers en streepjes.', errSlug: 'Kies een webadres van minimaal 3 tekens.',
+      lang: 'Taal van je begrippen', langs: [['nl', 'Nederlands'], ['en', 'Engels'], ['nl+en', 'Nederlands en Engels']],
+      host: 'Hostinglocatie', hostValue: 'Europese Unie · Nederland', hostHint: 'Al je gegevens, back-ups en verwerking blijven in de EU.',
+    },
+    s3: {
+      h: 'Waar wil je mee beginnen?',
+      options: [
+        ['empty', 'Een leeg begrippenkader', 'Je begint met een schone lei en voegt zelf begrippen toe.'],
+        ['import', 'Een bestaand kader importeren', 'Upload na het inloggen een bestand in Turtle of JSON-LD.'],
+        ['sample', 'Eerst rondkijken in een voorbeeld', 'Een kant-en-klaar voorbeeldkader om alles uit te proberen.'],
+      ],
+      vocab: 'Naam van je eerste begrippenkader', vocabHint: 'Bijvoorbeeld “Begrippen financiële verantwoording”. Kun je later wijzigen.',
+    },
+    next: 'Volgende', back: 'Terug', submit: 'Werkruimte aanmaken',
+    done: {
+      h: 'Kijk in je inbox',
+      body: 'We hebben een link gestuurd naar {email}. Klik erop om in te loggen in {url}.',
+      mock: 'Dit is een voorbeeld van de aanmeldflow. Er is niets verstuurd of opgeslagen.',
+      again: 'Opnieuw beginnen', home: 'Naar de homepage',
+    },
+    summary: {
+      h: 'Je proefperiode',
+      plan: 'Pakket', until: 'Gratis tot', after: 'Daarna', perMonth: 'p/m bij jaarlijkse betaling, excl. btw',
+      includes: 'Inbegrepen',
+      pro: ['{editors} redacteuren, onbeperkt lezers', '{vocabularies} begrippenkaders', 'tot {concepts} begrippen per kader', 'Openbare publicatie en export'],
+      premium: ['{editors} redacteuren, onbeperkt lezers', 'Onbeperkt begrippenkaders', 'tot {concepts} begrippen per kader', 'SSO, eigen domein en AI-hulp'],
+      noCard: 'Je betaalt pas als je na de proefperiode een abonnement kiest. Stop je, dan exporteer je alles.',
+    },
+    login: 'Heb je al een werkruimte?', loginLink: 'Inloggen',
+  },
+  en: {
+    title: 'Start your free trial',
+    description: 'Create a Vocman workspace in a few minutes and try it free for 30 days. No credit card needed.',
+    h1: 'Start your free trial',
+    sub: '{days} days free, every feature, no credit card.',
+    steps: ['You', 'Workspace', 'Get started'],
+    stepOf: 'Step {n} of 3',
+    s1: {
+      h: 'Who are you?',
+      name: 'Your name', email: 'Work email', emailHint: 'We send your sign-in link here. No password needed.',
+      org: 'Organisation', terms: ['I agree to the terms and the ', 'privacy policy', '.'],
+      errName: 'Enter your name.', errEmail: 'Enter a valid email address.', errOrg: 'Enter your organisation’s name.', errTerms: 'Please agree to continue.',
+    },
+    s2: {
+      h: 'Your workspace',
+      ws: 'Workspace name', slug: 'Web address', slugHint: 'Lowercase letters, numbers and hyphens only.', errSlug: 'Choose a web address of at least 3 characters.',
+      lang: 'Language of your concepts', langs: [['en', 'English'], ['nl', 'Dutch'], ['nl+en', 'Dutch and English']],
+      host: 'Hosting location', hostValue: 'European Union · the Netherlands', hostHint: 'All your data, backups and processing stay in the EU.',
+    },
+    s3: {
+      h: 'How would you like to start?',
+      options: [
+        ['empty', 'An empty vocabulary', 'Start with a clean slate and add concepts yourself.'],
+        ['import', 'Import an existing vocabulary', 'After signing in, upload a Turtle or JSON-LD file.'],
+        ['sample', 'Explore an example first', 'A ready-made example vocabulary to try everything out.'],
+      ],
+      vocab: 'Name of your first vocabulary', vocabHint: 'For example “Financial reporting terms”. You can change it later.',
+    },
+    next: 'Next', back: 'Back', submit: 'Create workspace',
+    done: {
+      h: 'Check your inbox',
+      body: 'We sent a link to {email}. Click it to sign in to {url}.',
+      mock: 'This is a preview of the sign-up flow. Nothing has been sent or stored.',
+      again: 'Start over', home: 'Back to the homepage',
+    },
+    summary: {
+      h: 'Your trial',
+      plan: 'Plan', until: 'Free until', after: 'After that', perMonth: 'p/m billed yearly, excl. VAT',
+      includes: 'Included',
+      pro: ['{editors} editors, unlimited readers', '{vocabularies} vocabularies', 'up to {concepts} concepts per vocabulary', 'Public publishing and export'],
+      premium: ['{editors} editors, unlimited readers', 'Unlimited vocabularies', 'up to {concepts} concepts per vocabulary', 'SSO, own domain and AI help'],
+      noCard: 'You only pay if you choose a plan after the trial. If you stop, you export everything.',
+    },
+    login: 'Already have a workspace?', loginLink: 'Log in',
+  },
+}[lang];
+
+const fill = (s: string, id: 'pro' | 'premium') => s.replace('{editors}', String(plans[id].editors)).replace('{vocabularies}', String(plans[id].vocabularies)).replace('{concepts}', fmtNum(plans[id].concepts, lang));
+const cfg = {
+  lang, days: site.trialDays, domain: site.domain, mock: site.signupMock,
+  stepOf: T.stepOf, doneBody: T.done.body,
+  err: { name: T.s1.errName, email: T.s1.errEmail, org: T.s1.errOrg, terms: T.s1.errTerms, slug: T.s2.errSlug },
+};
+---
+<Base lang={lang} title={T.title} description={T.description} routeKey="signup">
+  <section class="band signup">
+    <div class="wrap layout">
+      <div class="main">
+        <h1>{T.h1}</h1>
+        <p class="lede">{T.sub.replace('{days}', String(site.trialDays))}</p>
+
+        <ol class="progress" aria-label={T.stepOf.replace('{n}', '1')}>
+          {T.steps.map((s, i) => <li data-step={i + 1} class:list={{ active: i === 0 }}><span class="node"></span>{s}</li>)}
+        </ol>
+
+        <form id="signup" novalidate>
+          <fieldset data-panel="1">
+            <legend><span class="count">{T.stepOf.replace('{n}', '1')}</span>{T.s1.h}</legend>
+            <div class="field"><label for="f-name">{T.s1.name}</label><input id="f-name" name="name" type="text" autocomplete="name" required /><p class="error" hidden></p></div>
+            <div class="field"><label for="f-email">{T.s1.email}</label><input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="h-email" /><p class="hint" id="h-email">{T.s1.emailHint}</p><p class="error" hidden></p></div>
+            <div class="field"><label for="f-org">{T.s1.org}</label><input id="f-org" name="org" type="text" autocomplete="organization" required /><p class="error" hidden></p></div>
+            <div class="field check"><input id="f-terms" name="terms" type="checkbox" required /><label for="f-terms">{T.s1.terms[0]}<a href={r('privacy', lang)}>{T.s1.terms[1]}</a>{T.s1.terms[2]}</label><p class="error" hidden></p></div>
+            <div class="nav"><button type="button" class="btn btn-primary" data-next>{T.next}</button></div>
+          </fieldset>
+
+          <fieldset data-panel="2" hidden>
+            <legend><span class="count">{T.stepOf.replace('{n}', '2')}</span>{T.s2.h}</legend>
+            <div class="field"><label for="f-ws">{T.s2.ws}</label><input id="f-ws" name="workspace" type="text" required /></div>
+            <div class="field"><label for="f-slug">{T.s2.slug}</label>
+              <div class="slug"><input id="f-slug" name="slug" type="text" required pattern="[a-z0-9][a-z0-9-]{1,38}[a-z0-9]" aria-describedby="h-slug" /><span>.{site.domain}</span></div>
+              <p class="hint" id="h-slug">{T.s2.slugHint}</p><p class="error" hidden></p></div>
+            <div class="field"><label for="f-lang">{T.s2.lang}</label>
+              <select id="f-lang" name="contentLang">{T.s2.langs.map(([v, l]) => <option value={v}>{l}</option>)}</select></div>
+            <div class="field"><span class="flabel">{T.s2.host}</span><p class="host"><span class="dot"></span>{T.s2.hostValue}</p><p class="hint">{T.s2.hostHint}</p></div>
+            <div class="nav"><button type="button" class="btn btn-ghost" data-back>{T.back}</button><button type="button" class="btn btn-primary" data-next>{T.next}</button></div>
+          </fieldset>
+
+          <fieldset data-panel="3" hidden>
+            <legend><span class="count">{T.stepOf.replace('{n}', '3')}</span>{T.s3.h}</legend>
+            <div class="options">
+              {T.s3.options.map(([v, h, b], i) => (
+                <label class="opt"><input type="radio" name="start" value={v} checked={i === 0} /><span><strong>{h}</strong><span>{b}</span></span></label>
+              ))}
+            </div>
+            <div class="field" id="vocab-field"><label for="f-vocab">{T.s3.vocab}</label><input id="f-vocab" name="vocab" type="text" aria-describedby="h-vocab" /><p class="hint" id="h-vocab">{T.s3.vocabHint}</p></div>
+            <div class="nav"><button type="button" class="btn btn-ghost" data-back>{T.back}</button><button type="submit" class="btn btn-accent">{T.submit}</button></div>
+          </fieldset>
+
+          <section data-panel="4" hidden class="done" tabindex="-1" aria-live="polite">
+            <Logo size={44} wordmark={false} />
+            <h2>{T.done.h}</h2>
+            <p class="lede" id="done-body"></p>
+            {site.signupMock && <p class="mock">{T.done.mock}</p>}
+            <div class="btn-row"><button type="button" class="btn btn-ghost" id="again">{T.done.again}</button><a class="arrow-link" href={r('home', lang)}>{T.done.home}</a></div>
+          </section>
+        </form>
+        <p class="small muted login">{T.login} <a href={site.appUrl}>{T.loginLink}</a></p>
+      </div>
+
+      <aside class="summary" aria-label={T.summary.h}>
+        <h2>{T.summary.h}</h2>
+        <fieldset class="planpick">
+          <legend class="sr-only">{T.summary.plan}</legend>
+          <input type="radio" name="plan" id="p-pro" value="pro" form="signup" checked /><label for="p-pro">Pro</label>
+          <input type="radio" name="plan" id="p-premium" value="premium" form="signup" /><label for="p-premium">Premium</label>
+        </fieldset>
+        <dl class="facts">
+          <div><dt>{T.summary.until}</dt><dd id="trial-end"></dd></div>
+          <div><dt>{T.summary.after}</dt><dd>
+            <span data-plan="pro">{fmtMoney(plans.pro.yearly, lang)}</span><span data-plan="premium" hidden>{fmtMoney(plans.premium.yearly, lang)}</span>
+            <span class="muted small"> {T.summary.perMonth}</span></dd></div>
+        </dl>
+        <p class="inc">{T.summary.includes}</p>
+        <ul class="list-check" data-plan="pro">{T.summary.pro.map((x) => <li>{fill(x, 'pro')}</li>)}</ul>
+        <ul class="list-check" data-plan="premium" hidden>{T.summary.premium.map((x) => <li>{fill(x, 'premium')}</li>)}</ul>
+        <p class="small muted nocard">{T.summary.noCard}</p>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<script is:inline type="application/json" id="signup-cfg" set:html={JSON.stringify(cfg)}></script>
+<script>
+  {
+    const cfg = JSON.parse(document.getElementById('signup-cfg')!.textContent || '{}');
+    const form = document.getElementById('signup') as HTMLFormElement;
+    const panels = [...form.querySelectorAll<HTMLElement>('[data-panel]')];
+    const steps = [...document.querySelectorAll<HTMLElement>('.progress li')];
+    const $ = <T extends Element>(s: string) => document.querySelector(s) as T;
+    let current = 1;
+
+    const slugify = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40);
+
+    // Plan uit de URL (?plan=premium) en de samenvatting
+    const setPlan = (p: string) => {
+      document.querySelectorAll<HTMLElement>('[data-plan]').forEach((el) => (el.hidden = el.dataset.plan !== p));
+    };
+    const fromUrl = new URLSearchParams(location.search).get('plan');
+    if (fromUrl === 'premium') ($('#p-premium') as HTMLInputElement).checked = true;
+    setPlan(fromUrl === 'premium' ? 'premium' : 'pro');
+    document.querySelectorAll<HTMLInputElement>('input[name=plan]').forEach((i) => i.addEventListener('change', () => setPlan(i.value)));
+
+    const end = new Date();
+    end.setDate(end.getDate() + cfg.days);
+    $('#trial-end').textContent = new Intl.DateTimeFormat(cfg.lang === 'nl' ? 'nl-NL' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).format(end);
+
+    // Werkruimte en webadres volgen de organisatienaam, tot iemand ze zelf aanpast
+    const org = $('#f-org') as HTMLInputElement, ws = $('#f-ws') as HTMLInputElement, slug = $('#f-slug') as HTMLInputElement;
+    let wsTouched = false, slugTouched = false;
+    ws.addEventListener('input', () => { wsTouched = true; if (!slugTouched) slug.value = slugify(ws.value); });
+    slug.addEventListener('input', () => { slugTouched = true; slug.value = slugify(slug.value); });
+    org.addEventListener('input', () => { if (!wsTouched) ws.value = org.value; if (!slugTouched) slug.value = slugify(org.value); });
+
+    // Bij "importeren" is de naam niet nodig
+    form.querySelectorAll<HTMLInputElement>('input[name=start]').forEach((i) => i.addEventListener('change', () => {
+      ($('#vocab-field') as HTMLElement).hidden = i.value !== 'empty' && i.checked;
+    }));
+
+    const showError = (input: HTMLInputElement, msg: string) => {
+      const err = input.closest('.field')!.querySelector<HTMLElement>('.error')!;
+      err.textContent = msg; err.hidden = !msg;
+      input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+      if (msg && err.id === '') { err.id = `e-${input.id}`; }
+      const ids = new Set((input.getAttribute('aria-describedby') || '').split(' ').filter(Boolean));
+      msg ? ids.add(err.id) : ids.delete(err.id);
+      input.setAttribute('aria-describedby', [...ids].join(' '));
+    };
+    const validate = (n: number) => {
+      let first: HTMLInputElement | null = null;
+      const check = (sel: string, ok: (el: HTMLInputElement) => boolean, msg: string) => {
+        const el = $(sel) as HTMLInputElement; const good = ok(el);
+        showError(el, good ? '' : msg); if (!good && !first) first = el;
+      };
+      if (n === 1) {
+        check('#f-name', (e) => e.value.trim().length > 1, cfg.err.name);
+        check('#f-email', (e) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e.value.trim()), cfg.err.email);
+        check('#f-org', (e) => e.value.trim().length > 1, cfg.err.org);
+        check('#f-terms', (e) => e.checked, cfg.err.terms);
+      }
+      if (n === 2) {
+        if (!ws.value.trim()) ws.value = org.value;
+        check('#f-slug', (e) => /^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$/.test(e.value), cfg.err.slug);
+      }
+      if (first) (first as HTMLInputElement).focus();
+      return !first;
+    };
+
+    const go = (n: number) => {
+      current = n;
+      panels.forEach((p) => (p.hidden = Number(p.dataset.panel) !== n));
+      steps.forEach((s) => {
+        const k = Number(s.dataset.step);
+        s.classList.toggle('active', k === n); s.classList.toggle('done', k < n || n === 4);
+        if (k === n) s.setAttribute('aria-current', 'step'); else s.removeAttribute('aria-current');
+      });
+      const panel = panels.find((p) => Number(p.dataset.panel) === n)!;
+      const focusTarget = n === 4 ? panel : panel.querySelector<HTMLElement>('input, select, button');
+      focusTarget?.focus({ preventScroll: true });
+      document.querySelector('.progress')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    };
+
+    form.addEventListener('click', (e) => {
+      const t = e.target as HTMLElement;
+      if (t.closest('[data-next]') && validate(current)) go(current + 1);
+      if (t.closest('[data-back]')) go(current - 1);
+    });
+    form.addEventListener('submit', (e) => {
+      e.preventDefault(); // MOCK: niets versturen
+      const email = ($('#f-email') as HTMLInputElement).value.trim();
+      const url = `${slug.value}.${cfg.domain}`;
+      const body = $('#done-body') as HTMLElement;
+      body.textContent = '';
+      const parts = cfg.doneBody.split(/(\{email\}|\{url\})/);
+      parts.forEach((p: string) => {
+        if (p === '{email}' || p === '{url}') { const s = document.createElement('strong'); s.textContent = p === '{email}' ? email : url; body.append(s); }
+        else body.append(p);
+      });
+      go(4);
+    });
+    $('#again').addEventListener('click', () => { form.reset(); wsTouched = slugTouched = false; setPlan('pro'); go(1); });
+  }
+</script>
+
+<style>
+  .signup { padding-top: clamp(2rem, 5vw, 4rem); }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 22rem); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+  .main { max-width: 36rem; }
+  h1 { font-size: clamp(2.2rem, 4vw, 3.2rem); margin-bottom: .3em; }
+  .progress { list-style: none; margin: 2.25rem 0 2rem; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); position: relative; }
+  .progress::before { content: ''; position: absolute; top: .5rem; left: .5rem; right: 2rem; border-top: 1px solid var(--rule-2); }
+  .progress li { position: relative; padding-top: 1.6rem; font-size: .92rem; color: var(--muted); }
+  .progress .node { position: absolute; top: 0; left: 0; width: 1rem; height: 1rem; border-radius: 50%; background: #fff; border: 2px solid var(--rule-2); }
+  .progress li.active { color: var(--ink); font-weight: 600; }
+  .progress li.active .node { border-color: var(--ink); }
+  .progress li.done .node { background: var(--ink); border-color: var(--ink); }
+  fieldset { border: 0; padding: 0; margin: 0; }
+  legend { font-family: var(--serif); font-size: 1.6rem; font-weight: 600; margin-bottom: 1.25rem; padding: 0; }
+  .count { display: block; font-family: var(--sans); font-size: .85rem; font-weight: 500; color: var(--muted); margin-bottom: .2rem; }
+  .field { margin-bottom: 1.25rem; }
+  .flabel { font-weight: 600; font-size: .95rem; display: block; margin-bottom: .35rem; }
+  .check { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .25rem .75rem; align-items: start; }
+  .check input { width: 1.25rem; height: 1.25rem; margin: .15rem 0 0; accent-color: var(--ink); }
+  .check label { font-weight: 400; margin: 0; }
+  .check .error { grid-column: 2; }
+  .slug { display: flex; align-items: stretch; }
+  .slug input { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+  .slug span { display: flex; align-items: center; padding: 0 .85rem; border: 1px solid var(--rule-2); border-left: 0; border-radius: 0 var(--radius) var(--radius) 0; background: var(--tint); color: var(--muted); white-space: nowrap; font-size: .95rem; }
+  .host { display: flex; align-items: center; gap: .5rem; margin: 0; padding: .7rem .85rem; border: 1px dashed var(--rule-2); border-radius: var(--radius); }
+  .host .dot { color: var(--ok); }
+  input[aria-invalid=true] { border-color: #a3260a; }
+  .options { display: grid; gap: .75rem; margin-bottom: 1.5rem; }
+  .opt { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .85rem; align-items: start; border: 1px solid var(--rule-2); border-radius: 8px; padding: 1rem; cursor: pointer; font-weight: 400; margin: 0; }
+  .opt:has(input:checked) { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+  .opt input { width: 1.2rem; height: 1.2rem; margin: .2rem 0 0; accent-color: var(--accent); }
+  .opt strong { display: block; font-family: var(--serif); font-size: 1.15rem; }
+  .opt span span { color: var(--muted); font-size: .93rem; }
+  .nav { display: flex; gap: .75rem; justify-content: flex-end; margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); }
+  .done { padding: 1rem 0; }
+  .done:focus { outline: none; }
+  .done h2 { margin-top: 1rem; }
+  .mock { font-size: .9rem; color: var(--accent-ink); background: var(--accent-soft); border-radius: 6px; padding: .6rem .8rem; }
+  .done .btn-row { margin-top: 1.5rem; gap: 1.5rem; }
+  .login { margin-top: 2rem; }
+  .summary { position: sticky; top: 6rem; background: var(--tint); border-radius: 10px; padding: 1.75rem; }
+  .summary h2 { font-size: 1.4rem; }
+  .planpick { display: flex; background: #fff; border-radius: 999px; padding: .25rem; margin: 1rem 0 1.25rem; border: 1px solid var(--rule); }
+  .planpick input { position: absolute; opacity: 0; pointer-events: none; }
+  .planpick label { flex: 1; text-align: center; margin: 0; min-height: 2.5rem; display: flex; align-items: center; justify-content: center; border-radius: 999px; cursor: pointer; }
+  .planpick input:checked + label { background: var(--ink); color: #fff; }
+  .planpick input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .facts { margin: 0 0 1.25rem; }
+  .facts div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: .75rem; padding: .55rem 0; border-bottom: 1px solid var(--rule-2); font-size: .95rem; }
+  .facts dt { color: var(--muted); }
+  .facts dd { margin: 0; font-weight: 600; }
+  .facts dd .muted { font-weight: 400; }
+  .inc { font-weight: 600; font-size: .9rem; margin-bottom: .6rem; }
+  .list-check { font-size: .93rem; }
+  .nocard { margin: 1.25rem 0 0; }
+  [hidden] { display: none !important; }
+  @media (max-width: 900px) { .layout { grid-template-columns: minmax(0, 1fr); } .summary { position: static; } }
+  @media (max-width: 480px) { .progress li { font-size: .82rem; } .nav .btn { flex: 1; } }
+</style>

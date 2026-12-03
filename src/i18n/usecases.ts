@@ -1,0 +1,58 @@
+export const usecases = {
+  nl: {
+    title: 'Toepassingen en voorbeelden: begrippenkader, thesaurus, taxonomie en waardelijsten',
+    description:
+      'Waar gebruik je een begrippenkader voor? Voorbeelden van business glossaries, thesauri, taxonomieën, waardelijsten en gedeelde semantiek in data spaces, met verhalen uit wonen, overheid, logistiek, bouw, onderzoek en AI.',
+    kicker: 'Toepassingen',
+    h1: 'Waar een gedeeld begrippenkader het verschil maakt.',
+    lede: 'Vocman is één product, maar het wordt voor veel soorten vocabulaires gebruikt. Hieronder de meest voorkomende, en zes voorbeeldverhalen om je op ideeën te brengen.',
+    kindsTitle: 'Wat je ermee beheert',
+    kinds: [
+      ['begrippenkader', 'De definities achter een domein, een standaard of een wet. Vaak volgens NL-SBB, met bronverwijzingen en eigenaren.'],
+      ['business glossary', 'De bedrijfsbegrippen en KPI-definities achter je dashboards, datacatalogus en datamodellen.'],
+      ['thesaurus', 'Voorkeurstermen, synoniemen en bredere en smallere termen om documenten te ontsluiten en zoeken te verbeteren.'],
+      ['taxonomie', 'Een hiërarchische indeling, bijvoorbeeld van producten, objecttypen of onderwerpen, voor navigatie en tagging.'],
+      ['waardelijst', 'Een gecontroleerde lijst met toegestane waarden voor een veld in een standaard of bericht, met vaste codes en URI’s. Ook wel codelijst genoemd.'],
+      ['gedeelde semantiek', 'De afspraken over betekenis in een keten of data space, gekoppeld aan internationale standaarden via mappings.'],
+    ],
+    storiesTitle: 'Voorbeeldverhalen',
+    storiesNote: 'De organisaties in deze verhalen zijn fictief. De situaties en de werkwijze komen uit de praktijk.',
+    detail: {
+      back: 'Alle toepassingen',
+      application: 'Toepassing',
+      sector: 'Sector',
+      concepts: 'Begrippen uit dit voorbeeld',
+      alt: 'ook',
+      note: 'Dit is een voorbeeldverhaal. De organisatie is fictief, de werkwijze is echt.',
+      more: 'Meer voorbeelden',
+    },
+  },
+  en: {
+    title: 'Use cases and examples: business glossary, thesaurus, taxonomy and code lists',
+    description:
+      'What do you use a controlled vocabulary for? Examples of business glossaries, thesauri, taxonomies, code lists and shared semantics in data spaces, with stories from housing, government, logistics, construction, research and AI.',
+    kicker: 'Use cases',
+    h1: 'Where a shared vocabulary makes the difference.',
+    lede: 'Vocman is one product, but it manages many kinds of vocabularies. Here are the most common ones, and six example stories to spark ideas.',
+    kindsTitle: 'What you manage with it',
+    kinds: [
+      ['concept scheme', 'The definitions behind a domain, a standard or a piece of legislation, with sources and owners.'],
+      ['business glossary', 'The business terms and KPI definitions behind your dashboards, data catalogue and data models.'],
+      ['thesaurus', 'Preferred terms, synonyms, and broader and narrower terms for indexing documents and improving search.'],
+      ['taxonomy', 'A hierarchical classification, for instance of products, object types or subjects, for navigation and tagging.'],
+      ['code list', 'A controlled list of allowed values for a field in a standard or message, with stable codes and URIs. Also called a value list.'],
+      ['shared semantics', 'The agreements on meaning in a supply chain or data space, linked to international standards through mappings.'],
+    ],
+    storiesTitle: 'Example stories',
+    storiesNote: 'The organisations in these stories are fictional. The situations and the approach come from real practice.',
+    detail: {
+      back: 'All use cases',
+      application: 'Use case',
+      sector: 'Sector',
+      concepts: 'Concepts from this example',
+      alt: 'also',
+      note: 'This is an example story. The organisation is fictional, the approach is real.',
+      more: 'More examples',
+    },
+  },
+};

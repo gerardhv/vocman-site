@@ -1,0 +1,118 @@
+---
+import Base from '../layouts/Base.astro';
+import PlanCards from '../components/PlanCards.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { pricing } from '../i18n/pricing';
+import { fmtNum } from '../i18n/ui';
+import type { Lang } from '../i18n/routes';
+import { plans, site } from '../config';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = pricing[lang];
+const vars: Record<string, string> = {
+  '{proEditors}': String(plans.pro.editors),
+  '{premiumEditors}': String(plans.premium.editors),
+  '{proVocabularies}': String(plans.pro.vocabularies),
+  '{proConcepts}': fmtNum(plans.pro.concepts, lang),
+  '{premiumConcepts}': fmtNum(plans.premium.concepts, lang),
+};
+const cell = (v: string | boolean) => (typeof v === 'string' ? vars[v] ?? v : v);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: t.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+};
+const yes = lang === 'nl' ? 'Inbegrepen' : 'Included';
+const no = lang === 'nl' ? 'Niet inbegrepen' : 'Not included';
+---
+<Base lang={lang} title={t.title} description={t.description} routeKey="pricing" jsonLd={jsonLd}>
+  <section class="band top">
+    <div class="wrap">
+      <span class="kicker">{t.kicker}</span>
+      <h1>{t.h1}</h1>
+      <p class="lede">{t.lede}</p>
+      <div class="plans"><PlanCards lang={lang} toggle /></div>
+    </div>
+  </section>
+
+  <section class="band ink">
+    <div class="wrap ded">
+      <h2>{t.dedicated.title}</h2>
+      <div>
+        <p class="lede light">{t.dedicated.body}</p>
+        <a class="btn btn-ghost" href={`mailto:${site.contactEmail}`}>{t.dedicated.cta}</a>
+        <span class="mail">{site.contactEmail}</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>{t.compare.title}</h2>
+      <div class="tablewrap">
+        <table class="cmp">
+          <thead><tr><td></td><th scope="col">Pro</th><th scope="col">Premium</th></tr></thead>
+          {t.compare.groups.map((g) => (
+            <tbody>
+              <tr class="grp"><th scope="colgroup" colspan="3">{g.name}</th></tr>
+              {g.rows.map(([label, a, b]) => (
+                <tr>
+                  <th scope="row">{label}</th>
+                  {[a, b].map((v) => {
+                    const c = cell(v as string | boolean);
+                    return c === true ? <td><span class="yes" role="img" aria-label={yes}>✓</span></td>
+                      : c === false ? <td><span class="no" role="img" aria-label={no}>–</span></td>
+                      : <td>{c}</td>;
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          ))}
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="band tint">
+    <div class="wrap faqwrap">
+      <h2>{t.faqTitle}</h2>
+      <div class="faq">
+        {t.faq.map(([q, a]) => (
+          <details>
+            <summary>{q}</summary>
+            <p>{a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand lang={lang} />
+</Base>
+<style>
+  .top h1 { max-width: 18ch; }
+  .plans { margin-top: 3rem; }
+  .ded { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 2rem 4rem; align-items: start; }
+  .ded h2 { color: #fff; }
+  .light { color: #d9d8d3; margin-bottom: 1.5rem; }
+  .mail { margin-left: 1rem; color: #b6b5b0; font-size: .95rem; }
+  .tablewrap { overflow-x: auto; margin-top: 1.5rem; }
+  .cmp { width: 100%; border-collapse: collapse; min-width: 36rem; }
+  .cmp th, .cmp td { text-align: left; padding: .8rem 1rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  .cmp thead th { font-family: var(--serif); font-size: 1.35rem; font-weight: 600; border-bottom: 2px solid var(--ink); width: 22%; }
+  .cmp tbody th { font-weight: 400; }
+  .cmp .grp th { font-family: var(--serif); font-style: italic; color: var(--accent-ink); font-size: 1.1rem; padding-top: 2rem; border-bottom: 1px solid var(--rule-2); }
+  .cmp td { font-weight: 500; }
+  .yes { font-weight: 700; }
+  .no { color: var(--rule-2); }
+  .faqwrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 2rem 4rem; }
+  .faq { border-top: 1px solid var(--ink); }
+  details { border-bottom: 1px solid var(--rule-2); }
+  summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 1rem; align-items: center; padding: 1.1rem 0; font-family: var(--serif); font-size: 1.2rem; font-weight: 600; min-height: 2.75rem; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; font-family: var(--sans); font-weight: 400; font-size: 1.5rem; color: var(--muted); flex: none; }
+  details[open] summary::after { content: '–'; }
+  details p { color: var(--ink-2); max-width: 44rem; padding-bottom: .75rem; }
+  @media (max-width: 600px) { .cmp { min-width: 0; font-size: .88rem; } .cmp th, .cmp td { padding: .6rem .35rem; } .cmp thead th { font-size: 1.05rem; width: 26%; } }
+  @media (max-width: 860px) { .ded, .faqwrap { grid-template-columns: minmax(0, 1fr); } .mail { display: block; margin: .75rem 0 0; } }
+</style>
