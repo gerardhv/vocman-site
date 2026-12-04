@@ -1,10 +1,10 @@
 ---
 key: ai
 lang: nl
-order: 6
+order: 7
 title: Een business glossary waar ook de AI-assistent op leunt
 sector: Data en AI
-application: Definities voor KPI's, datacatalogus en AI-assistent
+application: Business glossary voor KPI's, datacatalogus en AI-assistent
 summary: Een dienstverlener zag dat de interne AI-assistent en de dashboards verschillende antwoorden gaven op dezelfde vraag. De oorzaak lag niet in het model maar in de definities. Een gedeelde business glossary loste dat op.
 concepts:
   - label: actieve klant
@@ -22,7 +22,7 @@ Het bedrijf had een datacatalogus, een set dashboards en sinds kort een AI-assis
 
 Het datateam legde de bedrijfsbegrippen en KPI-definities vast in Vocman, met per begrip een eigenaar uit de business. Elke definitie doorloopt het voorstel- en vaststelproces, zodat de AI-assistent alleen vastgestelde betekenissen te zien krijgt.
 
-De datacatalogus haalt de definities op via de API. De AI-assistent krijgt het begrippenkader als context mee, inclusief synoniemen en de relaties tussen begrippen, zodat *churn* en *klantverloop* als hetzelfde worden herkend.
+De datacatalogus haalt de definities op via de API. De AI-assistent krijgt de business glossary als context mee, inclusief synoniemen en de relaties tussen begrippen, zodat *churn* en *klantverloop* als hetzelfde worden herkend.
 
 ## Wat het opleverde
 

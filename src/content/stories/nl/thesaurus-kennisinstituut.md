@@ -1,7 +1,7 @@
 ---
 key: knowledge
 lang: nl
-order: 5
+order: 1
 title: Een thesaurus die zoeken eindelijk laat werken
 sector: Kennis en onderzoek
 application: Thesaurus voor ontsluiting en zoeken

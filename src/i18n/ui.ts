@@ -11,7 +11,7 @@ export const ui = {
     switchTo: 'English',
     switchLabel: 'Deze pagina in het Engels',
     footer: {
-      tagline: 'Begrippenkaders, thesauri en taxonomieën beheren in de EU.',
+      tagline: 'Thesaurusbeheer en vocabulairebeheer, gehost in de EU.',
       product: 'Product',
       about: 'Vocman',
       sovereignty: 'Soevereine hosting',
@@ -21,7 +21,7 @@ export const ui = {
       rights: 'Alle rechten voorbehouden.',
     },
     cta: {
-      title: 'Begin met één begrip dat ertoe doet.',
+      title: 'Begin met één term die ertoe doet.',
       body: 'Probeer Vocman {days} dagen gratis, met alle functies. Geen creditcard nodig, en je gegevens blijven in de EU.',
       primary: 'Start je proefperiode',
       secondary: 'Bekijk de prijzen',
@@ -37,7 +37,7 @@ export const ui = {
     switchTo: 'Nederlands',
     switchLabel: 'This page in Dutch',
     footer: {
-      tagline: 'Business glossaries, thesauri and taxonomies, managed in the EU.',
+      tagline: 'Thesaurus and vocabulary management, hosted in the EU.',
       product: 'Product',
       about: 'Vocman',
       sovereignty: 'Sovereign hosting',

@@ -1,7 +1,7 @@
 ---
 key: logistics
 lang: nl
-order: 3
+order: 6
 title: Afspraken in een data space die machines ook begrijpen
 sector: Logistiek
 application: Gedeelde semantiek in een data space
@@ -24,7 +24,7 @@ In een logistieke keten betekent *aankomst* voor de terminal iets anders dan voo
 
 De beheerorganisatie van de data space legde de gedeelde begrippen vast in Vocman. Bij elk begrip staat hoe het zich verhoudt tot termen uit internationale standaarden, met SKOS-mappings als *exactMatch* en *closeMatch*. Deelnemers kunnen wijzigingen voorstellen; een werkgroep beoordeelt ze.
 
-De URI’s uit het begrippenkader worden gebruikt in de berichtspecificaties en in de afspraken over gegevensdeling. Een nieuwe deelnemer leest de gepubliceerde versie in via de API of als JSON-LD.
+De URI’s uit het vocabulaire worden gebruikt in de berichtspecificaties en in de afspraken over gegevensdeling. Een nieuwe deelnemer leest de gepubliceerde versie in via de API of als JSON-LD.
 
 ## Wat het opleverde
 
@@ -32,4 +32,4 @@ Aansluiten gaat sneller, omdat de betekenis niet meer per verbinding hoeft te wo
 
 ## Wat je ervan kunt meenemen
 
-In een data space is het begrippenkader net zo belangrijk als de technische standaard. Behandel het ook zo: met versies, een beheerproces en een vaste plek waar iedereen het kan vinden.
+In een data space is het vocabulaire net zo belangrijk als de technische standaard. Behandel het ook zo: met versies, een beheerproces en een vaste plek waar iedereen het kan vinden.

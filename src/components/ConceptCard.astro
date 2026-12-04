@@ -1,55 +1,55 @@
 ---
-// Het centrale beeld: één begrip zoals Vocman het toont (voor mensen) en zoals het wordt gepubliceerd (voor systemen).
+// Het centrale beeld: één thesaurusterm zoals Vocman hem toont (voor mensen) en zoals hij wordt gepubliceerd (voor systemen).
+// In Vocman is een term in een thesaurus een begrip met labels: één voorkeursterm per taal en zoveel niet-voorkeurstermen als nodig.
 import type { Lang } from '../i18n/routes';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const c = {
   nl: {
-    label: 'Voorbeeld van een begrip in Vocman',
-    head: 'huurwoning',
-    pos: 'begrip · Wonen en verhuur',
+    label: 'Voorbeeld van een thesaurusterm in Vocman',
+    head: 'klimaatadaptatie',
+    pos: 'voorkeursterm · Thesaurus klimaat en omgeving',
     status: 'Vastgesteld',
-    version: 'versie 4',
+    version: 'versie 3',
     rows: [
-      ['definitie', 'Zelfstandige woning die een verhuurder tegen betaling van huur ter beschikking stelt aan een huishouden.'],
-      ['ook bekend als', 'huurhuis · huurwoonruimte'],
+      ['scope note', 'Gebruik voor maatregelen die gebieden en gebouwen voorbereiden op de gevolgen van klimaatverandering. Voor het terugdringen van uitstoot: klimaatmitigatie.'],
+      ['synoniemen (UF)', 'klimaatbestendigheid · klimaatbestendig maken'],
     ],
-    broader: 'woning',
-    narrower: ['sociale huurwoning', 'middenhuurwoning'],
-    related: 'huurovereenkomst',
-    labels: { broader: 'breder', narrower: 'smaller', related: 'verwant', source: 'bron', uri: 'URI' },
-    source: 'Woningwet, art. 1',
+    broader: 'klimaatbeleid',
+    narrower: ['waterberging', 'vergroening'],
+    related: 'klimaatmitigatie',
+    labels: { broader: 'breder (BT)', narrower: 'smaller (NT)', related: 'verwant (RT)', trans: 'Engels', uri: 'URI' },
+    trans: 'climate adaptation',
     proposal: 'Open voorstel',
-    proposalBody: '“Voeg onzelfstandige woonruimte toe als verwant begrip”',
-    proposalMeta: '3 reacties · wacht op de eigenaar',
+    proposalBody: '“Voeg klimaatrobuust toe als niet-voorkeursterm”',
+    proposalMeta: '2 reacties · wacht op de eigenaar',
     ttlLabel: 'Zo publiceert Vocman het, als SKOS in Turtle',
-    def: 'Zelfstandige woning die …',
-    lt: 'nl',
+    lt: 'nl', ot: 'en', alt: 'klimaatbestendigheid',
+    slug: 'klimaatadaptatie', bt: 'klimaatbeleid', scheme: 'klimaat',
   },
   en: {
-    label: 'Example of a concept in Vocman',
-    head: 'rental home',
-    pos: 'concept · Housing and lettings',
+    label: 'Example of a thesaurus term in Vocman',
+    head: 'climate adaptation',
+    pos: 'preferred term · Climate and environment thesaurus',
     status: 'Approved',
-    version: 'version 4',
+    version: 'version 3',
     rows: [
-      ['definition', 'Self-contained dwelling that a landlord makes available to a household in exchange for rent.'],
-      ['also known as', 'rented home · rental dwelling'],
+      ['scope note', 'Use for measures that prepare areas and buildings for the effects of climate change. For reducing emissions, use climate mitigation.'],
+      ['used for (UF)', 'climate resilience · climate-proofing'],
     ],
-    broader: 'home',
-    narrower: ['social rental home', 'mid-market rental home'],
-    related: 'tenancy agreement',
-    labels: { broader: 'broader', narrower: 'narrower', related: 'related', source: 'source', uri: 'URI' },
-    source: 'Housing Act, s. 1',
+    broader: 'climate policy',
+    narrower: ['water storage', 'urban greening'],
+    related: 'climate mitigation',
+    labels: { broader: 'broader (BT)', narrower: 'narrower (NT)', related: 'related (RT)', trans: 'Dutch', uri: 'URI' },
+    trans: 'klimaatadaptatie',
     proposal: 'Open proposal',
-    proposalBody: '“Add shared accommodation as a related concept”',
-    proposalMeta: '3 comments · awaiting owner',
+    proposalBody: '“Add climate-proof as a non-preferred term”',
+    proposalMeta: '2 comments · awaiting owner',
     ttlLabel: 'How Vocman publishes it, as SKOS in Turtle',
-    def: 'Self-contained dwelling that …',
-    lt: 'en',
+    lt: 'en', ot: 'nl', alt: 'climate resilience',
+    slug: 'climate-adaptation', bt: 'climate-policy', scheme: 'climate',
   },
 }[lang];
-const slug = lang === 'nl' ? 'huurwoning' : 'rental-home';
 ---
 <figure class="concept" aria-label={c.label}>
   <article class="card">
@@ -68,8 +68,8 @@ const slug = lang === 'nl' ? 'huurwoning' : 'rental-home';
       <dt>{c.labels.broader}</dt><dd><span class="ref">↑ {c.broader}</span></dd>
       <dt>{c.labels.narrower}</dt><dd>{c.narrower.map((n) => <span class="ref">↓ {n}</span>)}</dd>
       <dt>{c.labels.related}</dt><dd><span class="ref">↔ {c.related}</span></dd>
-      <dt>{c.labels.source}</dt><dd>{c.source}</dd>
-      <dt>{c.labels.uri}</dt><dd class="uri">https://begrippen.example.eu/id/{slug}</dd>
+      <dt>{c.labels.trans}</dt><dd lang={c.ot}>{c.trans}</dd>
+      <dt>{c.labels.uri}</dt><dd class="uri">https://thesaurus.example.eu/id/{c.slug}</dd>
     </dl>
     <footer>
       <span class="tag open"><span class="dot"></span>{c.proposal}</span>
@@ -78,17 +78,18 @@ const slug = lang === 'nl' ? 'huurwoning' : 'rental-home';
     </footer>
   </article>
   <figcaption class="ttl">
-<pre><code><span class="s">ex:{slug}</span> a <span class="k">skos:Concept</span> ;
-  <span class="k">skos:prefLabel</span> <span class="l">"{c.head}"@{c.lt}</span> ;
-  <span class="k">skos:definition</span> <span class="l">"{c.def}"@{c.lt}</span> ;
-  <span class="k">skos:broader</span> <span class="s">ex:{lang === 'nl' ? 'woning' : 'home'}</span> ;
-  <span class="k">skos:inScheme</span> <span class="s">ex:{lang === 'nl' ? 'wonen' : 'housing'}</span> .</code></pre>
+<pre><code><span class="s">ex:{c.slug}</span> a <span class="k">skos:Concept</span> ;
+  <span class="k">skos:prefLabel</span> <span class="l">"{c.head}"@{c.lt}</span>,
+                 <span class="l">"{c.trans}"@{c.ot}</span> ;
+  <span class="k">skos:altLabel</span> <span class="l">"{c.alt}"@{c.lt}</span> ;
+  <span class="k">skos:broader</span> <span class="s">ex:{c.bt}</span> ;
+  <span class="k">skos:inScheme</span> <span class="s">ex:{c.scheme}</span> .</code></pre>
     <span class="cap">{c.ttlLabel}</span>
   </figcaption>
 </figure>
 
 <style>
-  .concept { position: relative; margin: 0; padding-bottom: 7.5rem; }
+  .concept { position: relative; margin: 0; padding-bottom: 10.5rem; }
   .card { position: relative; z-index: 2; background: #fff; border: 1px solid var(--rule-2); border-radius: 10px; box-shadow: 0 1px 0 rgba(0,0,0,.03), 0 24px 60px -24px rgba(18,20,23,.28); overflow: hidden; max-width: 34rem; }
   header { display: flex; justify-content: space-between; gap: 1rem; align-items: flex-start; padding: 1.4rem 1.5rem 1rem; border-bottom: 1px solid var(--rule); }
   .head { font-family: var(--serif); font-size: clamp(1.7rem, 2.6vw, 2.1rem); font-weight: 650; line-height: 1.05; margin: 0; letter-spacing: -0.015em; }

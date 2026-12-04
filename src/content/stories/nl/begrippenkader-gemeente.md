@@ -1,10 +1,10 @@
 ---
 key: municipality
 lang: nl
-order: 2
+order: 5
 title: Van tien definities van “huishouden” naar één begrippenkader
 sector: Overheid
-application: Business glossary voor een gemeentelijk dataplatform
+application: Begrippenkader voor een gemeentelijk dataplatform
 summary: Een middelgrote gemeente bouwde een dataplatform, maar dashboards van verschillende afdelingen spraken elkaar tegen. Een gedeeld begrippenkader, met per begrip een eigenaar en een wettelijke grondslag, maakte de cijfers vergelijkbaar.
 concepts:
   - label: huishouden

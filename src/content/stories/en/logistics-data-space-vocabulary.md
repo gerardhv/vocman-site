@@ -1,7 +1,7 @@
 ---
 key: logistics
 lang: en
-order: 3
+order: 6
 title: Data space agreements that machines understand too
 sector: Logistics
 application: Shared semantics in a data space

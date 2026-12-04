@@ -1,7 +1,7 @@
 ---
 key: construction
 lang: nl
-order: 4
+order: 3
 title: Objecttypen die in het model, de planning en de sensor hetzelfde heten
 sector: Bouw en vastgoed
 application: Taxonomie voor assetmanagement en BIM

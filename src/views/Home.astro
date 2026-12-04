@@ -14,7 +14,7 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = home[lang];
 const stories = (await getCollection('stories', (s) => s.data.lang === lang)).sort((a, b) => a.data.order - b.data.order);
-const featured = stories.filter((s) => ['municipality', 'logistics', 'ai'].includes(s.data.key));
+const featured = stories.filter((s) => ['knowledge', 'housing', 'ai'].includes(s.data.key));
 const slugOf = (id: string) => id.split('/').pop()!;
 
 const jsonLd = {
@@ -22,6 +22,8 @@ const jsonLd = {
   '@type': 'SoftwareApplication',
   name: 'Vocman',
   applicationCategory: 'BusinessApplication',
+  applicationSubCategory: lang === 'nl' ? 'Thesaurusbeheer' : 'Thesaurus management',
+  keywords: [...t.kinds, 'SKOS', 'NL-SBB'].join(', '),
   operatingSystem: 'Web',
   url: `https://${site.domain}${r('home', lang)}`,
   description: t.description,
@@ -47,6 +49,10 @@ const jsonLd = {
       </div>
       <div class="pic"><ConceptCard lang={lang} /></div>
     </div>
+    <div class="wrap kinds">
+      <span class="muted">{t.kindsLabel}</span>
+      <ul>{t.kinds.map((k) => <li>{k}</li>)}</ul>
+    </div>
     <div class="wrap standards">
       <span class="muted">{t.standardsLabel}</span>
       <ul>{t.standards.map((s) => <li>{s}</li>)}</ul>
@@ -63,6 +69,15 @@ const jsonLd = {
         </div>
       </div>
       <TruthDiagram lang={lang} />
+      <div class="search">
+        <div class="search-head">
+          <h3>{t.truth.search.h}</h3>
+          <p>{t.truth.search.intro}</p>
+        </div>
+        <dl>
+          {t.truth.search.items.map(([k, v]) => (<div><dt>{k}</dt><dd>{v}</dd></div>))}
+        </dl>
+      </div>
       <p class="after-link"><a class="arrow-link" href={r('truth', lang)}>{t.truth.link}</a></p>
     </div>
   </section>
@@ -155,10 +170,23 @@ const jsonLd = {
   .lede { margin-bottom: 2rem; }
   .reassure { list-style: none; padding: 0; margin: 1.5rem 0 0; display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; font-size: .92rem; color: var(--muted); }
   .reassure li::before { content: '✓'; color: var(--ok); margin-right: .4rem; font-weight: 700; }
-  .standards { display: flex; flex-wrap: wrap; align-items: baseline; gap: .75rem 2rem; padding-block: 2.5rem; margin-top: clamp(2rem, 5vw, 4rem); border-top: 1px solid var(--rule); font-size: .95rem; }
+  .kinds { display: flex; flex-wrap: wrap; align-items: baseline; gap: .75rem 2rem; padding-block: 2rem; margin-top: clamp(2rem, 5vw, 4rem); border-top: 1px solid var(--ink); font-size: .95rem; }
+  .kinds ul { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem 0; margin: 0; padding: 0; }
+  .kinds li { font-family: var(--serif); font-size: clamp(1.2rem, 2vw, 1.45rem); font-weight: 600; }
+  .kinds li:not(:last-child)::after { content: '·'; color: var(--accent); margin: 0 .7rem; font-weight: 400; }
+  @media (max-width: 560px) { .kinds ul { gap: .2rem 1.1rem; } .kinds li:not(:last-child)::after { content: none; } }
+  .standards { display: flex; flex-wrap: wrap; align-items: baseline; gap: .75rem 2rem; padding-block: 2.5rem; border-top: 1px solid var(--rule); font-size: .95rem; }
   .standards ul { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem 2rem; margin: 0; padding: 0; }
   .standards li { font-family: var(--serif); font-size: 1.15rem; font-weight: 560; }
   .after-link { margin-top: 2.5rem; }
+  .search { margin-top: clamp(2.5rem, 5vw, 4rem); }
+  .search-head { max-width: 42rem; margin-bottom: 1.75rem; }
+  .search h3 { margin: 0 0 .5rem; }
+  .search-head p { color: var(--ink-2); margin: 0; }
+  .search dl { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+  .search dl div { border-top: 1px solid var(--ink); padding-top: .9rem; }
+  .search dt { font-family: var(--serif); font-size: 1.25rem; font-weight: 600; margin-bottom: .3rem; }
+  .search dd { margin: 0; color: var(--ink-2); }
   .sov { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); align-items: end; }
   .light { color: #f0a58f; }
   .lede.light { color: #d9d8d3; }
@@ -169,4 +197,5 @@ const jsonLd = {
   .points dt { font-family: var(--serif); font-size: 1.25rem; font-weight: 600; color: #fff; }
   .points dd { margin: .25rem 0 0; color: #c9c8c3; }
   @media (max-width: 960px) { .grid, .sov { grid-template-columns: minmax(0, 1fr); } h1 { max-width: 14ch; } }
+  @media (max-width: 720px) { .search dl { grid-template-columns: minmax(0, 1fr); } }
 </style>
