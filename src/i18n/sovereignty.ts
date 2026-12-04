@@ -4,8 +4,8 @@ export const sovereignty = {
     description:
       'Vocman draait bij Europese hostingpartijen in de EU. Over waar je gegevens staan, wie erbij kan, open standaarden zonder lock-in, AI binnen de EU en een verwerkersovereenkomst.',
     kicker: 'Soevereiniteit',
-    h1: 'Jouw begrippen, in Europa, onder jouw regie.',
-    lede: 'Een begrippenkader is kennis van je organisatie of je sector. Die hoort niet afhankelijk te zijn van één leverancier of van wetgeving buiten Europa. Zo hebben we Vocman ingericht.',
+    h1: 'Jouw vocabulaire, in Europa, onder jouw regie.',
+    lede: 'Een thesaurus of ander vocabulaire is kennis van je organisatie of je sector. Die hoort niet afhankelijk te zijn van één leverancier of van wetgeving buiten Europa. Zo hebben we Vocman ingericht.',
     pillars: [
       ['Europese grond', 'Gegevens, back-ups en verwerking blijven in datacenters in de Europese Unie.'],
       ['Europese partijen', 'We werken met Europese hostingpartijen, zodat je gegevens niet onder niet-Europese wetgeving vallen.'],
@@ -16,7 +16,7 @@ export const sovereignty = {
       ['opslag', 'Je gegevens staan in een database en objectopslag in de EU. Back-ups worden versleuteld opgeslagen, ook in de EU, en regelmatig teruggezet om te testen.'],
       ['scheiding', 'Elke organisatie heeft een eigen werkruimte. De scheiding wordt in de database zelf afgedwongen, niet alleen in de applicatie.'],
       ['versleuteling', 'Verkeer loopt altijd via TLS. Gegevens zijn versleuteld opgeslagen; gevoelige instellingen, zoals sleutels voor koppelingen, worden extra versleuteld.'],
-      ['toegang', 'Rollen per begrippenkader, en in Premium inloggen met het account van je eigen organisatie (SAML of OpenID Connect). Beheerders zien wie wanneer wat heeft gedaan.'],
+      ['toegang', 'Rollen per vocabulaire, en in Premium inloggen met het account van je eigen organisatie (SAML of OpenID Connect). Beheerders zien wie wanneer wat heeft gedaan.'],
       ['AI', 'AI-hulp staat standaard uit. Zet je hem aan, dan loopt de verwerking via een Europees taalmodel binnen de EU. We loggen geen prompts en je gegevens worden niet gebruikt om modellen te trainen.'],
       ['bewaartermijnen', 'Logboeken en tussenversies worden na een vaste termijn opgeruimd. Na opzegging verwijderen we je werkruimte binnen 30 dagen, nadat je alles hebt kunnen exporteren.'],
       ['verwerkersovereenkomst', 'Standaard onderdeel van elk abonnement, ook tijdens de proefperiode. We passen de AVG toe en beschrijven welke subverwerkers we inzetten.'],
@@ -31,7 +31,7 @@ export const sovereignty = {
       'Vocman runs with European hosting providers in the EU. Where your data lives, who can access it, open standards without lock-in, AI within the EU and a data processing agreement.',
     kicker: 'Sovereignty',
     h1: 'Your vocabulary, in Europe, under your control.',
-    lede: 'A vocabulary holds the knowledge of your organisation or your sector. It should not depend on a single vendor or on legislation outside Europe. That is how we set up Vocman.',
+    lede: 'A thesaurus or any other vocabulary holds the knowledge of your organisation or your sector. It should not depend on a single vendor or on legislation outside Europe. That is how we set up Vocman.',
     pillars: [
       ['European ground', 'Data, backups and processing stay in data centres inside the European Union.'],
       ['European providers', 'We work with European hosting providers, so your data does not fall under non-European legislation.'],

@@ -1,15 +1,17 @@
 export const home = {
   nl: {
-    title: 'Vocman | Software voor begrippenkaders, thesauri en taxonomieën',
+    title: 'Thesaurusbeheer en vocabulairebeheer in SKOS | Vocman',
     description:
-      'Leg begrippen één keer goed vast en deel ze met iedereen. Vocman is software voor het beheren en publiceren van begrippenkaders, business glossaries en thesauri in SKOS en NL-SBB. Gehost in de EU.',
-    kicker: 'Begrippenbeheer voor organisaties en sectoren',
-    h1: 'Dezelfde woorden. Dezelfde betekenis.',
+      'Vocman is software voor thesaurusbeheer. Beheer en publiceer thesauri, taxonomieën, waardelijsten, begrippenkaders en business glossaries in SKOS, met voorkeurstermen, synoniemen en hiërarchie. Gehost in de EU.',
+    kicker: 'Software voor thesaurusbeheer',
+    h1: 'Eén plek voor je thesaurus.',
     lede:
-      'Vocman is de werkplek waar je begrippen vastlegt, bespreekt en publiceert. Als begrippenkader dat mensen kunnen lezen en systemen kunnen gebruiken. Elke wijziging loopt via een vast proces, dus er is altijd één versie die klopt.',
+      'Vocman is software voor het beheren en publiceren van thesauri, taxonomieën en andere gecontroleerde vocabulaires. Je legt voorkeurstermen, synoniemen en relaties vast, bespreekt elke wijziging en publiceert in SKOS. Een begrippenkader volgens NL-SBB beheer je er net zo goed mee.',
     ctaPrimary: 'Probeer 30 dagen gratis',
     ctaSecondary: 'Bekijk wat Vocman doet',
     reassure: ['Geen creditcard nodig', 'Gehost in de EU', 'Exporteer alles, altijd'],
+    kindsLabel: 'Wat je ermee beheert',
+    kinds: ['thesaurus', 'taxonomie', 'waardelijst', 'begrippenkader', 'business glossary'],
     standardsLabel: 'Werkt met open standaarden',
     standards: ['SKOS', 'NL-SBB', 'RDF Turtle', 'JSON-LD', 'Persistente URI’s', 'REST-API'],
 
@@ -27,6 +29,16 @@ export const home = {
       after: 'Met een gedeeld begrippenkader',
       afterBody:
         'krijgt elke betekenis een eigen begrip met een definitie, een eigenaar en een vaste URI. Wie “woning” zegt, verwijst naar hetzelfde. En waar je echt iets anders bedoelt, staat dat er gewoon naast, met de relatie ertussen.',
+      search: {
+        h: 'Hetzelfde geldt voor zoeken.',
+        intro:
+          'Wie zoekt op “klimaatbestendigheid”, mist alles wat als “klimaatadaptatie” is ontsloten. Een thesaurus legt vast welke woorden bij elkaar horen en welke term de voorkeur heeft.',
+        items: [
+          ['vindbaarheid', 'Niet-voorkeurstermen verwijzen naar één voorkeursterm. Een zoekmachine die de thesaurus gebruikt, vindt ook wat met een ander woord is beschreven.'],
+          ['consistente ontsluiting', 'Redacteuren kiezen trefwoorden uit de thesaurus in plaats van ze te bedenken. Hetzelfde onderwerp krijgt overal dezelfde term.'],
+          ['over talen heen', 'Labels in meerdere talen bij hetzelfde begrip. Een Engelse zoekvraag komt zo ook bij Nederlandse documenten uit.'],
+        ],
+      },
       link: 'Lees waarom een gedeelde waarheid loont',
     },
 
@@ -34,40 +46,40 @@ export const home = {
       kicker: 'Hoe het werkt',
       h2: 'Iedereen mag voorstellen. Niets verandert ongemerkt.',
       intro:
-        'Begrippen veranderen, en dat hoort zo. Vocman zorgt dat elke wijziging zichtbaar, besproken en terug te vinden is. Daardoor durven mensen te vertrouwen op wat er staat.',
+        'Termen veranderen, en dat hoort zo. Vocman zorgt dat elke wijziging zichtbaar, besproken en terug te vinden is. Daardoor durven mensen te vertrouwen op wat er staat.',
       steps: [
-        { term: 'voorstellen', body: 'Een collega stelt een nieuw begrip of een betere definitie voor. Per begrip staat er hooguit één wijziging open, dus er ontstaan geen tegenstrijdige versies.' },
+        { term: 'voorstellen', body: 'Een collega stelt een nieuwe term, een synoniem of een betere scope note voor. Per begrip staat er hooguit één wijziging open, dus er ontstaan geen tegenstrijdige versies.' },
         { term: 'bespreken', body: 'Redacteuren reageren, vragen door en passen aan. De discussie blijft bij het begrip bewaard, ook na het besluit.' },
-        { term: 'vaststellen', body: 'De eigenaar keurt goed. Vocman controleert eerst op NL-SBB- en SKOS-regels, zoals dubbele voorkeurstermen of kringverwijzingen.' },
+        { term: 'vaststellen', body: 'De eigenaar keurt goed. Vocman controleert eerst op SKOS-regels, en waar je NL-SBB gebruikt ook op die regels, zoals dubbele voorkeurstermen of kringverwijzingen.' },
         { term: 'publiceren', body: 'Je zet een versie vast en publiceert die: als doorzoekbare website, als Turtle of JSON-LD, en via de API.' },
       ],
     },
 
     features: {
       kicker: 'Wat je ermee doet',
-      h2: 'Alles voor een begrippenkader dat in gebruik is.',
-      intro: 'Geen losse spreadsheet en geen wiki die niemand bijhoudt. Een plek die is gemaakt om begrippen te beheren.',
-      more: 'Alle functies',
+      h2: 'Alles voor een thesaurus die in gebruik is.',
+      intro: 'Geen losse spreadsheet en geen wiki die niemand bijhoudt. Een plek die is gemaakt om gecontroleerde vocabulaires te beheren.',
+      more: 'Alle functies voor thesaurusbeheer',
       items: [
-        { term: 'begrippen en relaties', pos: 'vastleggen', body: 'Voorkeursterm, synoniemen, definitie, toelichting, voorbeelden en bronnen. Bredere, smallere en verwante begrippen, en verwijzingen naar andere kaders.' },
+        { term: 'termen en relaties', pos: 'vastleggen', body: 'Voorkeursterm, niet-voorkeurstermen, definitie, scope note en bronnen. Bredere, smallere en verwante termen (BT, NT, RT), ook polyhiërarchie, en mappings naar andere vocabulaires.' },
         { term: 'governance', pos: 'workflow', body: 'Rollen voor lezers, bijdragers, redacteuren en eigenaren. Voorstellen, beoordelen en vaststellen, met een volledige wijzigingsgeschiedenis.' },
         { term: 'validatie', pos: 'controle', body: 'Automatische controles volgens SKOS en NL-SBB, voordat iets wordt vastgesteld. Fouten zie je bij het begrip, niet pas bij de export.' },
-        { term: 'publicatie', pos: 'delen', body: 'Een openbare, doorzoekbare website voor je begrippenkader, met vaste URI’s die je in standaarden, API’s en documenten kunt gebruiken.' },
-        { term: 'import en export', pos: 'uitwisselen', body: 'Lees bestaande kaders in en exporteer naar Turtle, JSON-LD of een leesbaar Word-document. Je gegevens zijn altijd van jou.' },
-        { term: 'profielen', pos: 'uitbreiden', body: 'Voeg eigen eigenschappen toe aan begrippen, zoals een eigenaar-afdeling of een wettelijke grondslag. Zonder code, en de schermen passen zich aan.' },
+        { term: 'publicatie', pos: 'delen', body: 'Een openbare, doorzoekbare website voor je thesaurus of ander vocabulaire, met vaste URI’s die je in standaarden, API’s en documenten kunt gebruiken.' },
+        { term: 'import en export', pos: 'uitwisselen', body: 'Lees bestaande thesauri en vocabulaires in en exporteer naar Turtle, JSON-LD of een leesbaar Word-document. Je gegevens zijn altijd van jou.' },
+        { term: 'profielen', pos: 'uitbreiden', body: 'NL-SBB is een van de ondersteunde profielen. Daarnaast voeg je eigen eigenschappen toe, zoals een eigenaar-afdeling of een wettelijke grondslag. Zonder code, en de schermen passen zich aan.' },
       ],
     },
 
     stories: {
       kicker: 'Toepassingen',
-      h2: 'Ter inspiratie: waar een gedeeld begrippenkader het verschil maakt.',
-      intro: 'Voorbeeldverhalen uit verschillende sectoren. Ze laten zien wat er gebeurt als begrippen eindelijk één keer goed staan.',
+      h2: 'Ter inspiratie: thesauri, taxonomieën en begrippenkaders in de praktijk.',
+      intro: 'Voorbeeldverhalen uit verschillende sectoren. Ze laten zien wat er gebeurt als termen eindelijk één keer goed staan.',
       more: 'Alle toepassingen',
     },
 
     sovereign: {
       kicker: 'Soeverein',
-      h2: 'Je begrippen zijn van jou. En ze blijven in Europa.',
+      h2: 'Je vocabulaire is van jou. En het blijft in Europa.',
       body: 'Vocman draait bij Europese hostingpartijen in datacenters in de EU. We gebruiken open standaarden, dus je kunt altijd alles exporteren en ergens anders verder. Geen tracking, geen verborgen datastromen.',
       points: [
         { t: 'Hosting in de EU', b: 'Gegevens, back-ups en verwerking blijven binnen de Europese Unie.' },
@@ -80,22 +92,24 @@ export const home = {
     pricing: {
       kicker: 'Prijzen',
       h2: 'Betaal voor de mensen die schrijven. Lezen is gratis.',
-      intro: 'Een begrippenkader werkt pas als iedereen het kan raadplegen. Daarom betaal je bij Vocman alleen voor redacteuren. Lezers zijn onbeperkt.',
+      intro: 'Een vocabulaire werkt pas als iedereen het kan raadplegen. Daarom betaal je bij Vocman alleen voor redacteuren. Lezers zijn onbeperkt.',
       link: 'Vergelijk Pro en Premium',
     },
   },
 
   en: {
-    title: 'Vocman | Business glossary, thesaurus and taxonomy management software',
+    title: 'Thesaurus management software for SKOS vocabularies | Vocman',
     description:
-      'Define your terms once and share them with everyone. Vocman is software for managing and publishing business glossaries, controlled vocabularies and thesauri in SKOS. Hosted in the EU.',
-    kicker: 'Vocabulary management for organisations and sectors',
-    h1: 'Same words. Same meaning.',
+      'Vocman is thesaurus management software. Manage and publish thesauri, taxonomies, code lists, concept schemes and business glossaries in SKOS, with preferred terms, synonyms and hierarchies. Hosted in the EU.',
+    kicker: 'Thesaurus management software',
+    h1: 'One place for your thesaurus.',
     lede:
-      'Vocman is where you define, discuss and publish your concepts. As a vocabulary that people can read and systems can use. Every change follows a clear process, so there is always one version that holds.',
+      'Vocman is software for managing and publishing thesauri, taxonomies and other controlled vocabularies. Record preferred terms, synonyms and relationships, review every change, and publish in SKOS. It handles NL-SBB concept schemes just as well.',
     ctaPrimary: 'Try free for 30 days',
     ctaSecondary: 'See what Vocman does',
     reassure: ['No credit card needed', 'Hosted in the EU', 'Export everything, anytime'],
+    kindsLabel: 'What you manage with it',
+    kinds: ['thesaurus', 'taxonomy', 'code list', 'concept scheme', 'business glossary'],
     standardsLabel: 'Built on open standards',
     standards: ['SKOS', 'NL-SBB', 'RDF Turtle', 'JSON-LD', 'Persistent URIs', 'REST API'],
 
@@ -110,9 +124,19 @@ export const home = {
         { who: 'Property', n: '12,912', note: 'also counts vacant units and renovations' },
         { who: 'Lettings', n: '12,377', note: 'counts self-contained homes only' },
       ],
-      after: 'With a shared vocabulary',
+      after: 'With a shared concept scheme',
       afterBody:
         'every meaning gets its own concept with a definition, an owner and a stable URI. Whoever says “home” refers to the same thing. And where you really do mean something else, it sits right next to it, with the relationship spelled out.',
+      search: {
+        h: 'Search has the same problem.',
+        intro:
+          'Search for “climate resilience” and you miss everything indexed under “climate adaptation”. A thesaurus records which words belong together and which one is preferred.',
+        items: [
+          ['findability', 'Non-preferred terms point to a single preferred term. A search engine that uses the thesaurus also finds what was described in other words.'],
+          ['consistent indexing', 'Indexers pick keywords from the thesaurus instead of making them up. The same subject gets the same term everywhere.'],
+          ['across languages', 'Labels in several languages on the same concept. A query in English can then lead to documents written in Dutch.'],
+        ],
+      },
       link: 'Why a single source of truth pays off',
     },
 
@@ -120,33 +144,33 @@ export const home = {
       kicker: 'How it works',
       h2: 'Anyone can propose. Nothing changes unnoticed.',
       intro:
-        'Concepts change, and they should. Vocman makes every change visible, discussed and traceable. That is what lets people rely on what is written.',
+        'Terms change, and they should. Vocman makes every change visible, discussed and traceable. That is what lets people rely on what is written.',
       steps: [
-        { term: 'propose', body: 'A colleague proposes a new concept or a better definition. Each concept has at most one open change, so conflicting versions never pile up.' },
+        { term: 'propose', body: 'A colleague proposes a new term, a synonym or a better scope note. Each concept has at most one open change, so conflicting versions never pile up.' },
         { term: 'discuss', body: 'Editors comment, ask questions and refine. The discussion stays with the concept, long after the decision.' },
-        { term: 'approve', body: 'The owner signs off. Vocman first checks SKOS and NL-SBB rules, such as duplicate preferred labels or circular hierarchies.' },
+        { term: 'approve', body: 'The owner signs off. Vocman first checks the SKOS rules, plus the NL-SBB rules where you use that profile, such as duplicate preferred labels or circular hierarchies.' },
         { term: 'publish', body: 'Freeze a version and publish it: as a searchable website, as Turtle or JSON-LD, and through the API.' },
       ],
     },
 
     features: {
       kicker: 'What you do with it',
-      h2: 'Everything a vocabulary in daily use needs.',
-      intro: 'Not a loose spreadsheet, not a wiki nobody maintains. One place built for managing terms and their meaning.',
-      more: 'All features',
+      h2: 'Everything a thesaurus in daily use needs.',
+      intro: 'Not a loose spreadsheet, not a wiki nobody maintains. One place built for managing controlled vocabularies.',
+      more: 'All thesaurus management features',
       items: [
-        { term: 'concepts and relations', pos: 'define', body: 'Preferred label, synonyms, definition, scope note, examples and sources. Broader, narrower and related concepts, plus mappings to other vocabularies.' },
+        { term: 'terms and relations', pos: 'define', body: 'Preferred term, non-preferred terms, definition, scope note and sources. Broader, narrower and related terms (BT, NT, RT), polyhierarchy included, plus mappings to other vocabularies.' },
         { term: 'governance', pos: 'workflow', body: 'Roles for readers, contributors, editors and owners. Propose, review and approve, with a complete change history.' },
         { term: 'validation', pos: 'quality', body: 'Automatic SKOS and NL-SBB checks before anything is approved. Issues show up on the concept, not at export time.' },
-        { term: 'publishing', pos: 'share', body: 'A public, searchable website for your vocabulary, with stable URIs you can use in standards, APIs and documents.' },
-        { term: 'import and export', pos: 'exchange', body: 'Bring in existing vocabularies and export to Turtle, JSON-LD or a readable Word document. Your data is always yours.' },
-        { term: 'profiles', pos: 'extend', body: 'Add your own properties to concepts, such as an owning department or a legal basis. No code needed, and the screens adapt.' },
+        { term: 'publishing', pos: 'share', body: 'A public, searchable website for your thesaurus or any other vocabulary, with stable URIs you can use in standards, APIs and documents.' },
+        { term: 'import and export', pos: 'exchange', body: 'Bring in existing thesauri and vocabularies and export to Turtle, JSON-LD or a readable Word document. Your data is always yours.' },
+        { term: 'profiles', pos: 'extend', body: 'NL-SBB is one of the supported profiles. On top of that you add your own properties, such as an owning department or a legal basis. No code needed, and the screens adapt.' },
       ],
     },
 
     stories: {
       kicker: 'Use cases',
-      h2: 'For inspiration: where a shared vocabulary makes the difference.',
+      h2: 'For inspiration: thesauri, taxonomies and glossaries at work.',
       intro: 'Example stories from different sectors. They show what happens when terms are finally defined once, properly.',
       more: 'All use cases',
     },

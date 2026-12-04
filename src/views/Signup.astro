@@ -26,17 +26,17 @@ const T = {
     s2: {
       h: 'Je werkruimte',
       ws: 'Naam van de werkruimte', slug: 'Webadres', slugHint: 'Alleen kleine letters, cijfers en streepjes.', errSlug: 'Kies een webadres van minimaal 3 tekens.',
-      lang: 'Taal van je begrippen', langs: [['nl', 'Nederlands'], ['en', 'Engels'], ['nl+en', 'Nederlands en Engels']],
+      lang: 'Taal van je termen', langs: [['nl', 'Nederlands'], ['en', 'Engels'], ['nl+en', 'Nederlands en Engels']],
       host: 'Hostinglocatie', hostValue: 'Europese Unie · Nederland', hostHint: 'Al je gegevens, back-ups en verwerking blijven in de EU.',
     },
     s3: {
       h: 'Waar wil je mee beginnen?',
       options: [
-        ['empty', 'Een leeg begrippenkader', 'Je begint met een schone lei en voegt zelf begrippen toe.'],
-        ['import', 'Een bestaand kader importeren', 'Upload na het inloggen een bestand in Turtle of JSON-LD.'],
-        ['sample', 'Eerst rondkijken in een voorbeeld', 'Een kant-en-klaar voorbeeldkader om alles uit te proberen.'],
+        ['empty', 'Een leeg vocabulaire', 'Je begint met een schone lei en voegt zelf termen toe.'],
+        ['import', 'Een bestaande thesaurus of ander vocabulaire importeren', 'Upload na het inloggen een bestand in Turtle of JSON-LD.'],
+        ['sample', 'Eerst rondkijken in een voorbeeld', 'Een kant-en-klare voorbeeldthesaurus om alles uit te proberen.'],
       ],
-      vocab: 'Naam van je eerste begrippenkader', vocabHint: 'Bijvoorbeeld “Begrippen financiële verantwoording”. Kun je later wijzigen.',
+      vocab: 'Naam van je eerste vocabulaire', vocabHint: 'Bijvoorbeeld “Thesaurus onderwerpen” of “Begrippen financiële verantwoording”. Kun je later wijzigen.',
     },
     next: 'Volgende', back: 'Terug', submit: 'Werkruimte aanmaken',
     done: {
@@ -49,8 +49,8 @@ const T = {
       h: 'Je proefperiode',
       plan: 'Pakket', until: 'Gratis tot', after: 'Daarna', perMonth: 'p/m bij jaarlijkse betaling, excl. btw',
       includes: 'Inbegrepen',
-      pro: ['{editors} redacteuren, onbeperkt lezers', '{vocabularies} begrippenkaders', 'tot {concepts} begrippen per kader', 'Openbare publicatie en export'],
-      premium: ['{editors} redacteuren, onbeperkt lezers', 'Onbeperkt begrippenkaders', 'tot {concepts} begrippen per kader', 'SSO, eigen domein en AI-hulp'],
+      pro: ['{editors} redacteuren, onbeperkt lezers', '{vocabularies} vocabulaires', 'tot {concepts} begrippen per vocabulaire', 'Openbare publicatie en export'],
+      premium: ['{editors} redacteuren, onbeperkt lezers', 'Onbeperkt vocabulaires', 'tot {concepts} begrippen per vocabulaire', 'SSO, eigen domein en AI-hulp'],
       noCard: 'Je betaalt pas als je na de proefperiode een abonnement kiest. Stop je, dan exporteer je alles.',
     },
     login: 'Heb je al een werkruimte?', loginLink: 'Inloggen',
@@ -71,17 +71,17 @@ const T = {
     s2: {
       h: 'Your workspace',
       ws: 'Workspace name', slug: 'Web address', slugHint: 'Lowercase letters, numbers and hyphens only.', errSlug: 'Choose a web address of at least 3 characters.',
-      lang: 'Language of your concepts', langs: [['en', 'English'], ['nl', 'Dutch'], ['nl+en', 'Dutch and English']],
+      lang: 'Language of your terms', langs: [['en', 'English'], ['nl', 'Dutch'], ['nl+en', 'Dutch and English']],
       host: 'Hosting location', hostValue: 'European Union · the Netherlands', hostHint: 'All your data, backups and processing stay in the EU.',
     },
     s3: {
       h: 'How would you like to start?',
       options: [
-        ['empty', 'An empty vocabulary', 'Start with a clean slate and add concepts yourself.'],
-        ['import', 'Import an existing vocabulary', 'After signing in, upload a Turtle or JSON-LD file.'],
-        ['sample', 'Explore an example first', 'A ready-made example vocabulary to try everything out.'],
+        ['empty', 'An empty vocabulary', 'Start with a clean slate and add terms yourself.'],
+        ['import', 'Import an existing thesaurus or vocabulary', 'After signing in, upload a Turtle or JSON-LD file.'],
+        ['sample', 'Explore an example first', 'A ready-made example thesaurus to try everything out.'],
       ],
-      vocab: 'Name of your first vocabulary', vocabHint: 'For example “Financial reporting terms”. You can change it later.',
+      vocab: 'Name of your first vocabulary', vocabHint: 'For example “Subject thesaurus” or “Financial reporting terms”. You can change it later.',
     },
     next: 'Next', back: 'Back', submit: 'Create workspace',
     done: {

@@ -1,7 +1,7 @@
 ---
 key: housing
 lang: nl
-order: 1
+order: 4
 title: Eén taal voor de verantwoording van een hele sector
 sector: Wonen
 application: Begrippenkader bij een rapportagestandaard

@@ -9,7 +9,7 @@ const both = (nl: string, en: string) => ({ nl: withBase(nl), en: withBase(en) }
 // Eén sleutel per pagina, met per taal een eigen (vindbare) URL.
 export const routes = {
   home: both('/nl/', '/en/'),
-  features: both('/nl/functies/', '/en/features/'),
+  features: both('/nl/thesaurusbeheer/', '/en/thesaurus-management/'),
   truth: both('/nl/gedeelde-waarheid/', '/en/single-source-of-truth/'),
   useCases: both('/nl/toepassingen/', '/en/use-cases/'),
   pricing: both('/nl/prijzen/', '/en/pricing/'),

@@ -1,7 +1,7 @@
 ---
 key: housing
 lang: en
-order: 1
+order: 4
 title: One language for a whole sector’s reporting
 sector: Housing
 application: Vocabulary behind a reporting standard

@@ -1,7 +1,7 @@
 ---
 key: knowledge
 lang: en
-order: 5
+order: 1
 title: A thesaurus that finally makes search work
 sector: Knowledge and research
 application: Thesaurus for indexing and search

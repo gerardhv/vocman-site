@@ -1,7 +1,7 @@
 ---
 key: construction
 lang: en
-order: 4
+order: 3
 title: Object types that have the same name in the model, the plan and the sensor
 sector: Construction and property
 application: Taxonomy for asset management and BIM

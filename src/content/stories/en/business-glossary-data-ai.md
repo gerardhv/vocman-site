@@ -1,10 +1,10 @@
 ---
 key: ai
 lang: en
-order: 6
+order: 7
 title: A business glossary your AI assistant can rely on
 sector: Data and AI
-application: Definitions for KPIs, data catalogue and AI assistant
+application: Business glossary for KPIs, data catalogue and AI assistant
 summary: A service company noticed that its internal AI assistant and its dashboards gave different answers to the same question. The cause was not the model but the definitions. A shared business glossary fixed it.
 concepts:
   - label: active customer

@@ -2,10 +2,10 @@ export const pricing = {
   nl: {
     title: 'Prijzen: Pro en Premium, 30 dagen gratis proberen',
     description:
-      'Vocman Pro en Premium voor het beheren van begrippenkaders, thesauri en business glossaries. Je betaalt per redacteur, lezers zijn gratis. Probeer 30 dagen zonder creditcard.',
+      'Vocman Pro en Premium voor thesaurusbeheer: thesauri, taxonomieën, waardelijsten, begrippenkaders en business glossaries. Je betaalt per redacteur, lezers zijn gratis. Probeer 30 dagen zonder creditcard.',
     kicker: 'Prijzen',
     h1: 'Eén prijs voor de schrijvers. Lezen is voor iedereen gratis.',
-    lede: 'Een begrippenkader levert pas iets op als het overal wordt gebruikt. Daarom tellen bij Vocman alleen de mensen die begrippen voorstellen en vaststellen. Collega’s, ketenpartners en het publiek lezen onbeperkt mee.',
+    lede: 'Een thesaurus of ander vocabulaire levert pas iets op als het overal wordt gebruikt. Daarom tellen bij Vocman alleen de mensen die begrippen voorstellen en vaststellen. Collega’s, ketenpartners en het publiek lezen onbeperkt mee.',
     billing: { label: 'Betaalperiode', yearly: 'Jaarlijks', monthly: 'Maandelijks', save: '2 maanden voordeel' },
     perMonth: 'per maand',
     exVat: 'excl. btw',
@@ -19,12 +19,12 @@ export const pricing = {
     plans: {
       pro: {
         name: 'Pro',
-        for: 'Voor een team dat één of enkele begrippenkaders serieus gaat beheren.',
+        for: 'Voor een team dat één of enkele thesauri of andere vocabulaires serieus gaat beheren.',
         cta: 'Probeer Pro',
         highlights: [
           '{editors} redacteuren, onbeperkt lezers',
-          '{vocabularies} begrippenkaders',
-          'tot {concepts} begrippen per kader',
+          '{vocabularies} vocabulaires',
+          'tot {concepts} begrippen per vocabulaire',
           'Voorstellen, bespreken en vaststellen',
           'Controles volgens SKOS en NL-SBB',
           'Import en export: Turtle, JSON-LD, Word',
@@ -35,13 +35,13 @@ export const pricing = {
       },
       premium: {
         name: 'Premium',
-        for: 'Voor organisaties en sectoren waar het begrippenkader een gedeelde standaard is.',
+        for: 'Voor organisaties en sectoren waar het vocabulaire een gedeelde standaard is.',
         cta: 'Probeer Premium',
         badge: 'Voor sectoren en ketens',
         highlights: [
           '{editors} redacteuren, onbeperkt lezers',
-          'Onbeperkt begrippenkaders',
-          'tot {concepts} begrippen per kader',
+          'Onbeperkt vocabulaires',
+          'tot {concepts} begrippen per vocabulaire',
           'Alles uit Pro, plus:',
           'Eigen profielen en velden',
           'Publicatie op je eigen domein',
@@ -68,8 +68,8 @@ export const pricing = {
           rows: [
             ['Redacteuren (voorstellen en vaststellen)', '{proEditors}', '{premiumEditors}'],
             ['Lezers en bijdragers met alleen leesrechten', 'Onbeperkt', 'Onbeperkt'],
-            ['Begrippenkaders', '{proVocabularies}', 'Onbeperkt'],
-            ['Begrippen per kader', '{proConcepts}', '{premiumConcepts}'],
+            ['Vocabulaires', '{proVocabularies}', 'Onbeperkt'],
+            ['Begrippen per vocabulaire', '{proConcepts}', '{premiumConcepts}'],
           ],
         },
         {
@@ -89,7 +89,7 @@ export const pricing = {
             ['Export naar Turtle, JSON-LD en Word', true, true],
             ['Openbare publicatie met vaste URI’s', 'op vocman.eu', 'eigen domein'],
             ['REST-API', 'lezen', 'lezen en schrijven'],
-            ['Mappings naar andere begrippenkaders', true, true],
+            ['Mappings naar andere vocabulaires', true, true],
           ],
         },
         {
@@ -107,10 +107,11 @@ export const pricing = {
     },
     faqTitle: 'Veelgestelde vragen',
     faq: [
-      ['Moet ik SKOS kennen om Vocman te gebruiken?', 'Nee. Je werkt met gewone begrippen, definities en relaties. Vocman zorgt dat het resultaat geldig SKOS is. Wie de standaard wel kent, vindt alle eigenschappen terug.'],
+      ['Moet ik SKOS kennen om Vocman te gebruiken?', 'Nee. Je werkt met termen, definities en relaties zoals je die uit een thesaurus kent. Vocman zorgt dat het resultaat geldig SKOS is. Wie de standaard wel kent, vindt alle eigenschappen terug.'],
+      ['Kan ik met Vocman ook een begrippenkader volgens NL-SBB beheren?', 'Ja. NL-SBB is een van de profielen die Vocman ondersteunt. Je legt begrippen vast met de eigenschappen die NL-SBB vraagt, Vocman controleert op de regels van de standaard, en je publiceert en exporteert zoals bij elk ander vocabulaire.'],
       ['Wat is NL-SBB?', 'De Nederlandse standaard voor het beschrijven van begrippen. Hij bouwt voort op SKOS en wordt veel gebruikt door overheden en sectoren in Nederland. Vocman controleert begrippen op de regels van NL-SBB.'],
       ['Wie telt als redacteur?', 'Iedereen die begrippen kan voorstellen, beoordelen of vaststellen. Wie alleen leest of reageert, telt niet mee. Je kunt rollen op elk moment aanpassen.'],
-      ['Kan ik mijn bestaande thesaurus of spreadsheet overzetten?', 'Kaders in SKOS (Turtle of JSON-LD) lees je direct in. Staat je lijst in een spreadsheet, dan helpen we je bij het omzetten tijdens de proefperiode.'],
+      ['Kan ik mijn bestaande thesaurus of spreadsheet overzetten?', 'Thesauri en andere vocabulaires in SKOS (Turtle of JSON-LD) lees je direct in. Staat je lijst in een spreadsheet, dan helpen we je bij het omzetten tijdens de proefperiode.'],
       ['Waar staan mijn gegevens?', 'In datacenters in de Europese Unie, bij Europese hostingpartijen. Ook back-ups en eventuele AI-verwerking blijven binnen de EU.'],
       ['Wat gebeurt er na de proefperiode?', 'Je kiest Pro of Premium, of je stopt. Stop je, dan kun je alles exporteren. Na 30 dagen verwijderen we je omgeving.'],
       ['Kan ik maandelijks opzeggen?', 'Bij maandelijkse betaling wel. Bij jaarlijkse betaling loopt het abonnement tot het einde van het contractjaar.'],
@@ -120,10 +121,10 @@ export const pricing = {
   en: {
     title: 'Pricing: Pro and Premium, 30-day free trial',
     description:
-      'Vocman Pro and Premium for managing business glossaries, thesauri and controlled vocabularies. You pay per editor, readers are free. Try it for 30 days without a credit card.',
+      'Vocman Pro and Premium for thesaurus management: thesauri, taxonomies, code lists, concept schemes and business glossaries. You pay per editor, readers are free. Try it for 30 days without a credit card.',
     kicker: 'Pricing',
     h1: 'One price for the writers. Reading is free for everyone.',
-    lede: 'A vocabulary only pays off when it is used everywhere. That is why Vocman only counts the people who propose and approve concepts. Colleagues, partners and the public read along without limits.',
+    lede: 'A thesaurus or any other vocabulary only pays off when it is used everywhere. That is why Vocman only counts the people who propose and approve concepts. Colleagues, partners and the public read along without limits.',
     billing: { label: 'Billing period', yearly: 'Yearly', monthly: 'Monthly', save: '2 months free' },
     perMonth: 'per month',
     exVat: 'excl. VAT',
@@ -137,7 +138,7 @@ export const pricing = {
     plans: {
       pro: {
         name: 'Pro',
-        for: 'For a team that is ready to manage one or a few vocabularies properly.',
+        for: 'For a team that is ready to manage one or a few thesauri or other vocabularies properly.',
         cta: 'Try Pro',
         highlights: [
           '{editors} editors, unlimited readers',
@@ -225,7 +226,8 @@ export const pricing = {
     },
     faqTitle: 'Frequently asked questions',
     faq: [
-      ['Do I need to know SKOS to use Vocman?', 'No. You work with ordinary concepts, definitions and relations. Vocman makes sure the result is valid SKOS. If you do know the standard, you will find every property there.'],
+      ['Do I need to know SKOS to use Vocman?', 'No. You work with terms, definitions and relations as you know them from a thesaurus. Vocman makes sure the result is valid SKOS. If you do know the standard, you will find every property there.'],
+      ['Can I also manage an NL-SBB concept scheme in Vocman?', 'Yes. NL-SBB is one of the profiles Vocman supports. You record concepts with the properties NL-SBB asks for, Vocman checks them against the rules of the standard, and you publish and export as with any other vocabulary.'],
       ['What is NL-SBB?', 'The Dutch standard for describing concepts. It builds on SKOS and is widely used by Dutch government bodies and sectors. Vocman checks concepts against the NL-SBB rules.'],
       ['Who counts as an editor?', 'Anyone who can propose, review or approve concepts. People who only read or comment do not count. You can change roles at any time.'],
       ['Can I bring my existing thesaurus or spreadsheet?', 'Vocabularies in SKOS (Turtle or JSON-LD) import directly. If your list lives in a spreadsheet, we help you convert it during the trial.'],

@@ -1,7 +1,7 @@
 ---
 key: municipality
 lang: en
-order: 2
+order: 5
 title: From ten definitions of “household” to one vocabulary
 sector: Public sector
 application: Business glossary for a municipal data platform
