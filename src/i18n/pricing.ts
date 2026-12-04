@@ -121,7 +121,7 @@ export const pricing = {
   en: {
     title: 'Pricing: Pro and Premium, 30-day free trial',
     description:
-      'Vocman Pro and Premium for thesaurus management: thesauri, taxonomies, code lists, concept frameworks and business glossaries. You pay per editor, readers are free. Try it for 30 days without a credit card.',
+      'Vocman Pro and Premium for thesaurus management: thesauri, taxonomies, code lists, concept schemes and business glossaries. You pay per editor, readers are free. Try it for 30 days without a credit card.',
     kicker: 'Pricing',
     h1: 'One price for the writers. Reading is free for everyone.',
     lede: 'A thesaurus or any other vocabulary only pays off when it is used everywhere. That is why Vocman only counts the people who propose and approve concepts. Colleagues, partners and the public read along without limits.',
@@ -227,7 +227,7 @@ export const pricing = {
     faqTitle: 'Frequently asked questions',
     faq: [
       ['Do I need to know SKOS to use Vocman?', 'No. You work with terms, definitions and relations as you know them from a thesaurus. Vocman makes sure the result is valid SKOS. If you do know the standard, you will find every property there.'],
-      ['Can I also manage an NL-SBB concept framework in Vocman?', 'Yes. NL-SBB is one of the profiles Vocman supports. You record concepts with the properties NL-SBB asks for, Vocman checks them against the rules of the standard, and you publish and export as with any other vocabulary.'],
+      ['Can I also manage an NL-SBB concept scheme in Vocman?', 'Yes. NL-SBB is one of the profiles Vocman supports. You record concepts with the properties NL-SBB asks for, Vocman checks them against the rules of the standard, and you publish and export as with any other vocabulary.'],
       ['What is NL-SBB?', 'The Dutch standard for describing concepts. It builds on SKOS and is widely used by Dutch government bodies and sectors. Vocman checks concepts against the NL-SBB rules.'],
       ['Who counts as an editor?', 'Anyone who can propose, review or approve concepts. People who only read or comment do not count. You can change roles at any time.'],
       ['Can I bring my existing thesaurus or spreadsheet?', 'Vocabularies in SKOS (Turtle or JSON-LD) import directly. If your list lives in a spreadsheet, we help you convert it during the trial.'],

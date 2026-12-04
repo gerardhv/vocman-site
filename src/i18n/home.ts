@@ -61,7 +61,7 @@ export const home = {
       intro: 'Geen losse spreadsheet en geen wiki die niemand bijhoudt. Een plek die is gemaakt om gecontroleerde vocabulaires te beheren.',
       more: 'Alle functies voor thesaurusbeheer',
       items: [
-        { term: 'termen en relaties', pos: 'vastleggen', body: 'Voorkeursterm, niet-voorkeurstermen, definitie, scope note en bronnen. Bredere, smallere en verwante termen (BT, NT, RT), en mappings naar andere vocabulaires.' },
+        { term: 'termen en relaties', pos: 'vastleggen', body: 'Voorkeursterm, niet-voorkeurstermen, definitie, scope note en bronnen. Bredere, smallere en verwante termen (BT, NT, RT), ook polyhiërarchie, en mappings naar andere vocabulaires.' },
         { term: 'governance', pos: 'workflow', body: 'Rollen voor lezers, bijdragers, redacteuren en eigenaren. Voorstellen, beoordelen en vaststellen, met een volledige wijzigingsgeschiedenis.' },
         { term: 'validatie', pos: 'controle', body: 'Automatische controles volgens SKOS en NL-SBB, voordat iets wordt vastgesteld. Fouten zie je bij het begrip, niet pas bij de export.' },
         { term: 'publicatie', pos: 'delen', body: 'Een openbare, doorzoekbare website voor je thesaurus of ander vocabulaire, met vaste URI’s die je in standaarden, API’s en documenten kunt gebruiken.' },
@@ -100,16 +100,16 @@ export const home = {
   en: {
     title: 'Thesaurus management software for SKOS vocabularies | Vocman',
     description:
-      'Vocman is thesaurus management software. Manage and publish thesauri, taxonomies, code lists, concept frameworks and business glossaries in SKOS, with preferred terms, synonyms and hierarchies. Hosted in the EU.',
+      'Vocman is thesaurus management software. Manage and publish thesauri, taxonomies, code lists, concept schemes and business glossaries in SKOS, with preferred terms, synonyms and hierarchies. Hosted in the EU.',
     kicker: 'Thesaurus management software',
     h1: 'One place for your thesaurus.',
     lede:
-      'Vocman is software for managing and publishing thesauri, taxonomies and other controlled vocabularies. Record preferred terms, synonyms and relationships, review every change, and publish in SKOS. It handles NL-SBB concept frameworks just as well.',
+      'Vocman is software for managing and publishing thesauri, taxonomies and other controlled vocabularies. Record preferred terms, synonyms and relationships, review every change, and publish in SKOS. It handles NL-SBB concept schemes just as well.',
     ctaPrimary: 'Try free for 30 days',
     ctaSecondary: 'See what Vocman does',
     reassure: ['No credit card needed', 'Hosted in the EU', 'Export everything, anytime'],
     kindsLabel: 'What you manage with it',
-    kinds: ['thesaurus', 'taxonomy', 'code list', 'concept framework', 'business glossary'],
+    kinds: ['thesaurus', 'taxonomy', 'code list', 'concept scheme', 'business glossary'],
     standardsLabel: 'Built on open standards',
     standards: ['SKOS', 'NL-SBB', 'RDF Turtle', 'JSON-LD', 'Persistent URIs', 'REST API'],
 
@@ -124,7 +124,7 @@ export const home = {
         { who: 'Property', n: '12,912', note: 'also counts vacant units and renovations' },
         { who: 'Lettings', n: '12,377', note: 'counts self-contained homes only' },
       ],
-      after: 'With a shared concept framework',
+      after: 'With a shared concept scheme',
       afterBody:
         'every meaning gets its own concept with a definition, an owner and a stable URI. Whoever says “home” refers to the same thing. And where you really do mean something else, it sits right next to it, with the relationship spelled out.',
       search: {
@@ -159,7 +159,7 @@ export const home = {
       intro: 'Not a loose spreadsheet, not a wiki nobody maintains. One place built for managing controlled vocabularies.',
       more: 'All thesaurus management features',
       items: [
-        { term: 'terms and relations', pos: 'define', body: 'Preferred term, non-preferred terms, definition, scope note and sources. Broader, narrower and related terms (BT, NT, RT), plus mappings to other vocabularies.' },
+        { term: 'terms and relations', pos: 'define', body: 'Preferred term, non-preferred terms, definition, scope note and sources. Broader, narrower and related terms (BT, NT, RT), polyhierarchy included, plus mappings to other vocabularies.' },
         { term: 'governance', pos: 'workflow', body: 'Roles for readers, contributors, editors and owners. Propose, review and approve, with a complete change history.' },
         { term: 'validation', pos: 'quality', body: 'Automatic SKOS and NL-SBB checks before anything is approved. Issues show up on the concept, not at export time.' },
         { term: 'publishing', pos: 'share', body: 'A public, searchable website for your thesaurus or any other vocabulary, with stable URIs you can use in standards, APIs and documents.' },

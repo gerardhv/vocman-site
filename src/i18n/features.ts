@@ -5,7 +5,7 @@ export const features: Record<'nl' | 'en', { title: string; description: string;
   nl: {
     title: 'Thesaurusbeheer: functies voor thesauri, taxonomieën en vocabulaires',
     description:
-      'Alle functies van Vocman voor thesaurusbeheer: voorkeurstermen en niet-voorkeurstermen, hiërarchie (BT, NT, RT), scope notes, meertaligheid, mappings, workflow, validatie, publicatie met vaste URI’s, export naar Turtle, JSON-LD en Word, API en profielen zoals NL-SBB.',
+      'Alle functies van Vocman voor thesaurusbeheer: voorkeurstermen en niet-voorkeurstermen, hiërarchie en polyhiërarchie (BT, NT, RT), scope notes, meertaligheid, mappings, workflow, validatie, publicatie met vaste URI’s, export naar Turtle, JSON-LD en Word, API en profielen zoals NL-SBB.',
     kicker: 'Functies voor thesaurusbeheer',
     h1: 'Een naslagwerk dat bij blijft.',
     lede: 'Vocman combineert de redactie van een thesaurus met de precisie van een datastandaard. Hieronder staat wat het doet, opgeschreven als lemma’s met verwijzingen, zoals in een thesaurus.',
@@ -18,7 +18,7 @@ export const features: Record<'nl' | 'en', { title: string; description: string;
           { term: 'begrip', pos: 'zn., het', body: 'De eenheid waar het om draait. Een term in een thesaurus is in Vocman een begrip met labels: één voorkeursterm per taal, en daarnaast zoveel niet-voorkeurstermen als nodig. Elk begrip heeft een vaste URI en kan een definitie, scope note, voorbeelden, een bron en opmerkingen voor redacteuren krijgen.', see: 'voorkeursterm' },
           { term: 'voorkeursterm', pos: 'zn., de', body: 'De term waarmee je een begrip aanduidt, bij het ontsluiten en in publicaties. Per taal één. Vocman controleert dat twee begrippen in hetzelfde vocabulaire niet dezelfde voorkeursterm krijgen.', see: 'niet-voorkeursterm' },
           { term: 'niet-voorkeursterm', pos: 'zn., de', body: 'Een synoniem, afkorting, oude schrijfwijze of andere variant die naar de voorkeursterm verwijst (UF, “gebruik voor”). Wie zoekt met het andere woord, komt zo toch bij het goede begrip uit. Verborgen termen, zoals veelgemaakte spelfouten, tellen mee voor zoeken maar verschijnen niet in de weergave.' },
-          { term: 'hiërarchie', pos: 'zn., de', body: 'Bredere en smallere termen (BT en NT) ordenen een vocabulaire van algemeen naar specifiek. Zo bouw je een thesaurus of taxonomie waarin gebruikers kunnen navigeren. Vocman signaleert kringverwijzingen voordat iets wordt vastgesteld.', see: 'relatie' },
+          { term: 'hiërarchie', pos: 'zn., de', body: 'Bredere en smallere termen (BT en NT) ordenen een vocabulaire van algemeen naar specifiek. Zo bouw je een thesaurus of taxonomie waarin gebruikers kunnen navigeren. Een begrip kan meer dan één bredere term hebben (polyhiërarchie), zodat het overal staat waar het logisch thuishoort. Vocman signaleert kringverwijzingen voordat iets wordt vastgesteld.', see: 'relatie' },
           { term: 'relatie', pos: 'zn., de', body: 'Naast de hiërarchie leg je verwante termen vast (RT): begrippen die met elkaar te maken hebben zonder boven of onder elkaar te staan. Verwijzingen naar begrippen in andere vocabulaires leg je vast als mapping.', see: 'mapping' },
           { term: 'scope note', pos: 'zn., de', body: 'Een toelichting op het gebruik van een term: wat er wel en niet onder valt, en welke term je in plaats daarvan kiest. Zo ontsluiten redacteuren hetzelfde onderwerp op dezelfde manier.' },
           { term: 'meertaligheid', pos: 'zn., de', body: 'Voorkeurstermen, niet-voorkeurstermen en definities in meerdere talen bij hetzelfde begrip. Eén thesaurus werkt zo voor zoekers in elke taal, zonder losse vertaaltabel.' },
@@ -84,7 +84,7 @@ export const features: Record<'nl' | 'en', { title: string; description: string;
   en: {
     title: 'Thesaurus management features for thesauri, taxonomies and vocabularies',
     description:
-      'Everything Vocman does for thesaurus management: preferred and non-preferred terms, hierarchies (BT, NT, RT), scope notes, multilingual labels, mappings, review workflow, validation, publishing with stable URIs, export to Turtle, JSON-LD and Word, a REST API and profiles such as NL-SBB.',
+      'Everything Vocman does for thesaurus management: preferred and non-preferred terms, hierarchies and polyhierarchies (BT, NT, RT), scope notes, multilingual labels, mappings, review workflow, validation, publishing with stable URIs, export to Turtle, JSON-LD and Word, a REST API and profiles such as NL-SBB.',
     kicker: 'Thesaurus management features',
     h1: 'A reference work that stays current.',
     lede: 'Vocman combines the editorial care of a thesaurus with the precision of a data standard. Here is what it does, set out as entries with cross-references, the way a thesaurus would.',
@@ -97,11 +97,11 @@ export const features: Record<'nl' | 'en', { title: string; description: string;
           { term: 'concept', pos: 'n.', body: 'The unit everything revolves around. In Vocman, a term in a thesaurus is a concept with labels: one preferred term per language, plus as many non-preferred terms as you need. Each concept has a stable URI and can carry a definition, scope note, examples, a source and editorial notes.', see: 'preferred term' },
           { term: 'preferred term', pos: 'n.', body: 'The term you use to refer to a concept, when indexing and in publications. One per language. Vocman checks that no two concepts in the same vocabulary share a preferred term.', see: 'non-preferred term' },
           { term: 'non-preferred term', pos: 'n.', body: 'A synonym, abbreviation, old spelling or other variant that points to the preferred term (UF, “used for”). Someone searching with the other word still lands on the right concept. Hidden terms, such as common misspellings, count for search but do not appear in the public view.' },
-          { term: 'hierarchy', pos: 'n.', body: 'Broader and narrower terms (BT and NT) arrange a vocabulary from general to specific. That is how you build a thesaurus or taxonomy people can browse. Vocman flags circular hierarchies before anything is approved.', see: 'relation' },
+          { term: 'hierarchy', pos: 'n.', body: 'Broader and narrower terms (BT and NT) arrange a vocabulary from general to specific. That is how you build a thesaurus or taxonomy people can browse. A concept can have more than one broader term (polyhierarchy), so it appears wherever it logically belongs. Vocman flags circular hierarchies before anything is approved.', see: 'relation' },
           { term: 'relation', pos: 'n.', body: 'Beyond the hierarchy, record related terms (RT): concepts that belong together without one sitting above the other. Links to concepts in other vocabularies are recorded as mappings.', see: 'mapping' },
           { term: 'scope note', pos: 'n.', body: 'A note on how a term is used: what it covers, what it does not, and which term to pick instead. It keeps indexers applying the same subject in the same way.' },
           { term: 'multilingual', pos: 'adj.', body: 'Preferred terms, non-preferred terms and definitions in several languages on the same concept. One thesaurus serves searchers in every language, without a separate translation table.' },
-          { term: 'vocabulary', pos: 'n.', body: 'A coherent set of concepts with its own owner, editors and publications: a thesaurus, taxonomy, code list, concept framework or business glossary. Manage several side by side, for instance per domain or per standard. Under the hood it is a SKOS ConceptScheme.' },
+          { term: 'vocabulary', pos: 'n.', body: 'A coherent set of concepts with its own owner, editors and publications: a thesaurus, taxonomy, code list, concept scheme or business glossary. Manage several side by side, for instance per domain or per standard. Under the hood it is a SKOS ConceptScheme.' },
           { term: 'collection', pos: 'n.', body: 'A grouping of concepts independent of the hierarchy, such as all concepts belonging to one report, one collection or one piece of legislation.' },
         ],
       },
@@ -119,7 +119,7 @@ export const features: Record<'nl' | 'en', { title: string; description: string;
         id: 'quality', name: 'Quality', intro: 'A thesaurus is only useful when it is consistent. Vocman checks that continuously.',
         entries: [
           { term: 'validation', pos: 'n.', body: 'SKOS checks, plus NL-SBB checks if you use that profile: duplicate preferred terms, missing definitions, cycles in the hierarchy, invalid relations. Findings appear on the concept, with an explanation of how to fix them.' },
-          { term: 'NL-SBB', pos: 'abbr.', body: 'The Dutch standard for describing concepts, based on SKOS. Vocman supports NL-SBB as a profile. If you manage a concept framework for a Dutch public body or sector, it fits what they already use.', see: 'profile' },
+          { term: 'NL-SBB', pos: 'abbr.', body: 'The Dutch standard for describing concepts, based on SKOS. Vocman supports NL-SBB as a profile. If you manage a concept scheme for a Dutch public body or sector, it fits what they already use.', see: 'profile' },
           { term: 'scale', pos: 'n.', body: 'Built for large vocabularies: up to 100,000 concepts per vocabulary on Premium, with import, export and validation designed for it.' },
         ],
       },

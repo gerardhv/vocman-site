@@ -28,9 +28,9 @@ export const usecases = {
     },
   },
   en: {
-    title: 'Use cases: thesaurus, taxonomy, code list, business glossary and concept framework',
+    title: 'Use cases: thesaurus, taxonomy, code list, business glossary and concept scheme',
     description:
-      'What do you manage with Vocman? Thesauri, taxonomies, code lists, business glossaries, concept frameworks and shared semantics in data spaces. With example stories from research, heritage, construction, housing, government, logistics and AI.',
+      'What do you manage with Vocman? Thesauri, taxonomies, code lists, business glossaries, concept schemes and shared semantics in data spaces. With example stories from research, heritage, construction, housing, government, logistics and AI.',
     kicker: 'Use cases',
     h1: 'Where a well-kept vocabulary makes the difference.',
     lede: 'Vocman is one product for many kinds of vocabulary. Here are the most common ones, and seven example stories to spark ideas.',
@@ -38,7 +38,7 @@ export const usecases = {
     kinds: [
       ['thesaurus', 'Preferred and non-preferred terms with broader, narrower and related terms, often in several languages. For indexing documents and collections and improving search.'],
       ['taxonomy', 'A hierarchical classification, for instance of products, object types or subjects, for navigation and tagging.'],
-      ['concept framework', 'The definitions behind a domain, a standard or a piece of legislation, with sources and owners. In the Netherlands often following NL-SBB.'],
+      ['concept scheme', 'The definitions behind a domain, a standard or a piece of legislation, with sources and owners. In the Netherlands often following NL-SBB.'],
       ['business glossary', 'The business terms and KPI definitions behind your dashboards, data catalogue and data models.'],
       ['code list', 'A controlled list of allowed values for a field in a standard or message, with stable codes and URIs. Also called a value list.'],
       ['shared semantics', 'The agreements on meaning in a supply chain or data space, linked to international standards through mappings.'],
